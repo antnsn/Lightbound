@@ -83,6 +83,7 @@ Best effort: Forever doesn't let addons read the combat log or your buffs in com
 - **Trackers row:** Reckoning stacks (gold at 4), Consecration countdown, Holy Shock cooldown, and a Judgement of Wisdom reminder when your mana runs low
 - **Weapon stone or oil.** A card when your main hand has none on it; click to put on your best sharpening or weighted stone, Wizard Oil or Mana Oil.
 - **Well-Rested** and **Well Fed** warnings before they run out, so you keep the levelling bonuses on Forever
+- **Camp Benefits**: a countdown before the campfire buff runs out, and which ticked camp features it lacks.
 
 ## Look
 - **Skins:** Lightbound (gold, the default), Blizzard (the game's own grey and silver frames) or Flat (thin black edges on dark grey, next to EllesmereUI or ElvUI).

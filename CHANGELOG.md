@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **Camp Benefits** (Forever's campfire buff, on the Weapon page, now **Weapon & camp**): a warning before it runs out, and a chat line naming the camp features you ticked that the campfire lacks (Camp Chair, First Aid Kit, Mana Well, ...). From LibBound, the same in every Bound addon.
 - **Fewer option pages (19 to 15)**: Righteous Fury, Aura and Seal timer are one page, **Self buffs**; Judgements and Cooldowns are **Raid**; Raid overview sits on the Requests page (**Requests & overview**). The settings are the same, with shorter labels so the toggles fit two to a row.
 
 ## 5.3.0

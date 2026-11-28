@@ -85,6 +85,7 @@ ns.isPaladin = not Bound:NewAddon(addonName, ns, {
 	prefix = "ffd100",
 	db = "LightboundDB",
 	buffKey = false, -- Lightbound has its own buff key (PartyBuff.lua: blessings, Greater Blessings)
+	campPage = false, -- Camp Benefits sits on the "Weapon & camp" page (Weapon.lua)
 	defaults = DEFAULTS,
 	migrate = Migrate,
 	slash = { "/lb", "/lightbound", "/rfr" },

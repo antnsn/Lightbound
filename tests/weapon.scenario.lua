@@ -24,8 +24,8 @@ if m == "default" then
 	wb.expect("off by default", wb.shown("LightboundStoneFrame"), false)
 	wb.slash("/lb")
 	local found
-	for _, p in ipairs(wb.ns.optionsState.pages) do if p.title == "Weapon" then found = p end end
-	wb.check(found ~= nil, "the Weapon options page is there")
+	for _, p in ipairs(wb.ns.optionsState.pages) do if p.title == "Weapon & camp" then found = p end end
+	wb.check(found ~= nil, "the Weapon & camp options page is there")
 elseif m == "nooil" then
 	wb.expect("card shows", wb.shown("LightboundStoneFrame"), true)
 	wb.expect("says no oil", status, "No wizard oil in your bags")
