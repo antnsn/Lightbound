@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **The Cleanse frame stays out of the way**: it only shows in combat, or when someone has a debuff you can remove (not in town while nobody needs it). Untick **Only in combat or when someone needs it** on the Cleanse page to keep it up.
 - The Camp Benefits card starts above Well-Rested instead of on top of the Righteous Fury card. If yours already sits there, drag it (`/lb move`).
 - **Camp Benefits** (Forever's campfire buff, on the Weapon page, now **Weapon & camp**): a warning before it runs out, and a chat line naming the camp features you ticked that the campfire lacks (Camp Chair, First Aid Kit, Mana Well, ...). From LibBound, the same in every Bound addon.
 - **Fewer option pages (19 to 15)**: Righteous Fury, Aura and Seal timer are one page, **Self buffs**; Judgements and Cooldowns are **Raid**; Raid overview sits on the Requests page (**Requests & overview**). The settings are the same, with shorter labels so the toggles fit two to a row.
