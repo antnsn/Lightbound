@@ -1,4 +1,4 @@
---@moods: cleanse purify ignore key
+--@moods: cleanse purify ignore key quiet always
 -- the Cleanse frame (LibBound Cleanse.lua, moved from Lightbound): a group member with a debuff the
 -- paladin can remove gets a row that casts on them; Purify alone leaves Magic alone; /lb ignore;
 -- the mouseover key. The stand-in client has no SecureGroupHeader, so the frame runs as the list.
@@ -43,6 +43,29 @@ elseif m == "ignore" then
 	wb.check(row.data == nil, "an ignored debuff gets no row")
 	wb.slash("/lbignore Venom")
 	wb.check(not wb.saved("LightboundDB").clIgnore.venom, "the space-free alias toggles it back")
+elseif m == "quiet" or m == "always" then
+	-- clQuiet (on by default): out of combat the frame hides once nobody needs a cleanse
+	if m == "always" then wb.ns.db.clQuiet = false end
+	-- the stand-in client doesn't run visibility drivers: record them (the real one hides the frame)
+	local drivers = {}
+	local reg, unreg = G.RegisterStateDriver, G.UnregisterStateDriver
+	G.RegisterStateDriver = function(f, name, cond) reg(f, name, cond); if name == "visibility" then drivers[f] = cond end end
+	G.UnregisterStateDriver = function(f, name) if name == "visibility" then drivers[f] = nil end return unreg(f, name) end
+	local frame = wb.frame("LightboundCleanseFrame")
+	s.auras.party1 = {}
+	wb.fire("UNIT_AURA", "party1")
+	wb.advance(2)
+	if m == "quiet" then
+		wb.expect("hidden out of combat with nothing to remove, shown in combat", drivers[frame], "[combat] show; hide")
+		s.auras.party1 = { debuff }
+		wb.fire("UNIT_AURA", "party1")
+		wb.advance(2)
+		wb.expect("back as soon as someone needs it", drivers[frame], nil)
+		wb.expect("and shown", wb.shown("LightboundCleanseFrame"), true)
+	else
+		wb.expect("Only in combat off: no driver", drivers[frame], nil)
+		wb.expect("and the frame stays up", wb.shown("LightboundCleanseFrame"), true)
+	end
 elseif m == "key" then
 	wb.ns.db.clKey = "F"
 	wb.ns.ApplyCleanseKey()
