@@ -34,6 +34,8 @@ This is separate from the single **Judgement icon** on the Combat page, which sh
 
 In `/lb`, page **Raid**, section **Judgements**:
 
+![The Raid page in the options]({{ '/screenshots/options-raid.png' | relative_url }})
+
 
 | Setting | Default | What it does |
 | --- | --- | --- |

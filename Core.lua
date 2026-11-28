@@ -19,6 +19,7 @@ local DEFAULTS = {
 	wrPoint = { "CENTER", "UIParent", "CENTER", 0, 350 },
 	wellFed = true, wellFedMinutes = 3, wellFedSound = true, wellFedIcon = true, wellFedKeep = false,
 	wfPoint = { "CENTER", "UIParent", "CENTER", 0, 290 },
+	cpPoint = { "CENTER", "UIParent", "CENTER", 0, 410 }, -- Camp Benefits: above Well-Rested (0, 230 is Righteous Fury)
 	blessEnabled = true, blessOnlyProblems = false, blessWarnMinutes = 1, blessHideResting = true, blessOnlyGrouped = false,
 	blessTrack = { Might = true, Wisdom = false, Kings = true, Salvation = false, Light = false, Sanctuary = false },
 	blPoint = { "CENTER", "UIParent", "CENTER", 0, -200 },

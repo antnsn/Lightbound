@@ -76,6 +76,8 @@ One row of small icons, each with its own switch. Icons that don't apply right n
 
 ### Self buffs page
 
+![The Self buffs page in the options]({{ '/screenshots/options-self-buffs.png' | relative_url }})
+
 Three sections: Righteous Fury, Aura and Seal timer.
 
 **Righteous Fury**

@@ -58,6 +58,8 @@ The message must be short: just the blessing ("kings", "might?", "bom me"), or t
 
 In `/lb`, page **Requests & overview**, section **Raid overview**:
 
+![The Requests & overview page in the options]({{ '/screenshots/options-requests-overview.png' | relative_url }})
+
 | Setting | Default | What it does |
 | --- | --- | --- |
 | Show the overview | On | The frame itself. |

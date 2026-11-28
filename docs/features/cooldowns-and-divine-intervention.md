@@ -46,6 +46,8 @@ Know which paladin still has Blessing of Protection or Divine Shield, put Divine
 
 In `/lb`, page **Raid**, section **Cooldowns**:
 
+![The Raid page in the options]({{ '/screenshots/options-raid.png' | relative_url }})
+
 
 | Setting | Default | What it does |
 | --- | --- | --- |
