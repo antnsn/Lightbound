@@ -42,6 +42,8 @@ Ticked from the start: Camp Tent, Camp Chair, First Aid Kit, Fish Bowl, and what
 
 In `/lb`, page **Weapon & camp**:
 
+![The Weapon & camp page in the options]({{ '/screenshots/options-weapon-camp.png' | relative_url }})
+
 | Setting | Default | What it does |
 | --- | --- | --- |
 | Warn, Sound, Countdown card, Rebuff warning | On, on, on, off | The same as for Well-Rested and Well Fed. **Test** shows the warning. |

@@ -37,6 +37,8 @@ The card goes away as soon as the main hand has an enchant again.
 
 In `/lb`, page **Weapon & camp**, section **Weapon stone or oil**:
 
+![The Weapon & camp page in the options]({{ '/screenshots/options-weapon-camp.png' | relative_url }})
+
 | Setting | Default | What it does |
 | --- | --- | --- |
 | Show when your main hand has no stone or oil | Off | Turns the card on or off. |
