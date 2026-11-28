@@ -1,6 +1,6 @@
 # Lightbound changelog
 
-## Unreleased
+## 5.4.0
 
 - **The Cleanse frame stays out of the way**: it only shows in combat, or when someone has a debuff you can remove (not in town while nobody needs it). Untick **Only in combat or when someone needs it** on the Cleanse page to keep it up.
 - The Camp Benefits card starts above Well-Rested instead of on top of the Righteous Fury card. If yours already sits there, drag it (`/lb move`).

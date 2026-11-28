@@ -10,6 +10,11 @@ Lightbound buffs your party and raid with a single key, sorts out who blesses wh
 
 **Full guide with screenshots:** https://antnsn.github.io/Lightbound/
 
+## What's new in 5.4.0
+- **Fewer option pages (19 to 15)**: Righteous Fury, Aura and Seal timer are one page, **Self buffs**; Judgements and Cooldowns are **Raid**; Raid overview sits on **Requests & overview**. Same settings.
+- **Camp Benefits** (on the Weapon page, now **Weapon & camp**): a warning before Forever's campfire buff runs out, and which ticked camp features the campfire lacks.
+- **The Cleanse frame stays out of the way**: only in combat or when someone has a debuff you can remove.
+
 ## What's new in 5.3.0
 - **Weapon stone or oil** (new Weapon page, off by default): a card when your main hand has nothing on it. Click it for your best sharpening or weighted stone (the one that fits your weapon), Wizard Oil or Mana Oil.
 - **Cleanse** now comes from LibBound, so the other Bound addons have it too. Your settings, key and `/lb ignore` stay; the Cleanse page fits the window again.
@@ -118,6 +123,13 @@ Log in once with PallyPower still enabled. Lightbound copies your assignments an
 
 ## Changelog
 <!-- changelog:start -->
+### 5.4.0
+
+- **The Cleanse frame stays out of the way**: it only shows in combat, or when someone has a debuff you can remove (not in town while nobody needs it). Untick **Only in combat or when someone needs it** on the Cleanse page to keep it up.
+- The Camp Benefits card starts above Well-Rested instead of on top of the Righteous Fury card. If yours already sits there, drag it (`/lb move`).
+- **Camp Benefits** (Forever's campfire buff, on the Weapon page, now **Weapon & camp**): a warning before it runs out, and a chat line naming the camp features you ticked that the campfire lacks (Camp Chair, First Aid Kit, Mana Well, ...). From LibBound, the same in every Bound addon.
+- **Fewer option pages (19 to 15)**: Righteous Fury, Aura and Seal timer are one page, **Self buffs**; Judgements and Cooldowns are **Raid**; Raid overview sits on the Requests page (**Requests & overview**). The settings are the same, with shorter labels so the toggles fit two to a row.
+
 ### 5.3.0
 
 - **Weapon stone or oil** (new Weapon page, off by default): a card when your main hand has no temporary enchant. Click it to put on your best sharpening stone or weighted stone (it picks the one that fits your weapon), or the Wizard Oil or Mana Oil you choose. Says so when you have none in your bags. Out of combat only. From LibBound, the same card Ragebound has.
