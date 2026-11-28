@@ -1,6 +1,6 @@
 # Lightbound changelog
 
-## Unreleased
+## 5.3.0
 
 - **Weapon stone or oil** (new Weapon page, off by default): a card when your main hand has no temporary enchant. Click it to put on your best sharpening stone or weighted stone (it picks the one that fits your weapon), or the Wizard Oil or Mana Oil you choose. Says so when you have none in your bags. Out of combat only. From LibBound, the same card Ragebound has.
 - The Cleanse frame now comes from LibBound, so the other Bound addons can have it too (Spiritbound has it as Dispel). Your settings, your key and `/lb ignore` stay as they are. The Show and Layout sections on the Cleanse page are one now, so the page fits the window.
