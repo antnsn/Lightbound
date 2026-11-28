@@ -44,9 +44,8 @@ Know which paladin still has Blessing of Protection or Divine Shield, put Divine
 
 ## Settings
 
-In `/lb`, page **Cooldowns**:
+In `/lb`, page **Raid**, section **Cooldowns**:
 
-![Cooldowns options page]({{ '/screenshots/options-cooldowns.png' | relative_url }})
 
 | Setting | Default | What it does |
 | --- | --- | --- |

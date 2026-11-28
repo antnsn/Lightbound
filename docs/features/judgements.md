@@ -25,22 +25,21 @@ This is separate from the single **Judgement icon** on the Combat page, which sh
 
 1. Open the Blessings window with `/lb blessings`.
 2. Click the **Judgement** cell in a paladin's row (left-click next, right-click previous). The same rules apply as for blessings: the leader and assists can set anyone, everyone else their own row.
-3. Or set only your own: `/lb`, page **Judgements**, **My Judgement**.
+3. Or set only your own: `/lb`, page **Raid**, **My Judgement**.
 4. In combat, target the boss. The icons appear on their own.
 
 <!-- screenshot needed: the Judgement assignment icons in combat on a boss, one bright with seconds, one grey with a paladin's name -->
 
 ## Settings
 
-In `/lb`, page **Judgements**:
+In `/lb`, page **Raid**, section **Judgements**:
 
-![Judgements options page]({{ '/screenshots/options-judgements.png' | relative_url }})
 
 | Setting | Default | What it does |
 | --- | --- | --- |
 | Track the raid's Judgements on my target | On | The row of icons in combat. |
-| Play a sound when my Judgement is missing | On | At most every 10 seconds. |
-| Only show my own Judgement | Off | Hide the other paladins' icons. |
+| Sound when mine is missing | On | At most every 10 seconds. |
+| Only show my own | Off | Hide the other paladins' icons. |
 | My Judgement | None | Your own assignment. The same as your cell in the Blessings window. |
 
 ## Good to know

@@ -47,7 +47,7 @@ In `/lb`, page **Buff key**:
 | Greater Blessings in raid | On | Uses Greater Blessings in raids. Needs the spell and Symbol of Kings in your bags. |
 | Rebuff with time left | 1 min | A blessing with less time than this counts as missing. 0 to 4 minutes. |
 
-The aura step has its own switch on the **Aura** page: **Cast the aura with the buff key** (on by default). See [Warnings and trackers](warnings-and-trackers.html#aura).
+The aura step has its own switch on the **Self buffs** page: **Cast it with the buff key** (on by default). See [Warnings and trackers](warnings-and-trackers.html#aura).
 
 ![The Buff key page in the options]({{ '/screenshots/options-buff-key.png' | relative_url }})
 

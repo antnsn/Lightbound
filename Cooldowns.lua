@@ -390,16 +390,16 @@ function M:Init()
 end
 
 -- Options page --------------------------------------------------------------------------
-ns.optionPages = ns.optionPages or {}
-ns.optionPages[#ns.optionPages + 1] = function(UI)
-	local p = UI.NewPage("Cooldowns", "Every paladin's protective cooldowns, shared between Lightbound users.")
+-- a section on the Raid page (Judgements.lua)
+function ns.CooldownsSection(p, UI)
 	local W = UI.CONTENT_W
+	local HALF = math.floor(W / 2)
+	p:Add(UI.Section(p, p.y, "Cooldowns") + 2)
 	p:Add(select(2, UI.DBToggle(p, 0, p.y, W, "cdEnabled", "Show the cooldowns frame",
 		"Blessing of Protection, Freedom and Sacrifice, Divine Shield and Divine Protection, one row per paladin.")) + 4)
-	p:Add(select(2, UI.DBToggle(p, 0, p.y, W, "cdOnlyRaid", "Only in raids", "Off: also in a party.")) + 4)
-	p:Add(select(2, UI.DBToggle(p, 0, p.y, W, "cdShowSelf", "Include my own row",
-		"Your row also shows Forbearance while it blocks Divine Shield and Blessing of Protection.")) + 14)
-	local n = UI.Font(p, 12, UI.C.dim)
-	n:SetPoint("TOPLEFT", 0, p.y); n:SetPoint("RIGHT", p, "RIGHT")
-	n:SetText("Bright = ready, dim with seconds = on cooldown. Paladins without Lightbound show as \"no sync\". In combat the client hides cooldown times, so your own row keeps the last known values. Unlock frames to move it.")
+	UI.DBToggle(p, 0, p.y, HALF, "cdOnlyRaid", "Only in raids")
+	p:Add(select(2, UI.DBToggle(p, HALF, p.y, W - HALF, "cdShowSelf", "Include my own row")) + 6)
+	p:Add(UI.Note(p, p.y, "Bright = ready, dim with seconds = on cooldown. Your own row also shows Forbearance. Paladins without Lightbound show as \"no sync\". In combat the client hides cooldown times, so your own row keeps the last known values. Unlock frames to move it."))
+	p.raidBottom = p.y
+
 end

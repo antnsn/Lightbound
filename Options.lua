@@ -12,38 +12,36 @@ local Button, Toggle, DBToggle, Slider, Cycle, Section, NewPage, KeyButton =
 	UI.Button, UI.Toggle, UI.DBToggle, UI.Slider, UI.Cycle, UI.Section, UI.NewPage, UI.KeyButton
 local CONTENT_W = UI.CONTENT_W
 
-local function BuildRF()
-	local p = NewPage("Righteous Fury", "Warns with an icon and a sound when you're grouped without Righteous Fury.")
-	local W = CONTENT_W
-	p:Add(select(2, DBToggle(p, 0, p.y, W, "enabled", "Warn when Righteous Fury is missing")) + 6)
-	p:Add(select(2, DBToggle(p, 0, p.y, W, "world", "Also in party outside instances", "Not while resting in a city or inn.")) + 6)
-	p:Add(select(2, DBToggle(p, 0, p.y, W, "raid", "Also in raids")) + 6)
-	p:Add(select(2, DBToggle(p, 0, p.y, W, "sound", "Play a warning sound")) + 6)
-end
+local HALF = math.floor(CONTENT_W / 2)
 
-local function BuildAura()
-	local p = NewPage("Aura", "Warns when no aura is up. The buff key can cast it for you.")
+-- Righteous Fury, aura and seal: the three "is my own buff up" warnings on one page, toggles in
+-- two columns so it fits the window
+local function BuildSelf()
+	local p = NewPage("Self buffs", "Warnings when Righteous Fury, your aura or your seal is missing.")
 	local W = CONTENT_W
-	p:Add(select(2, DBToggle(p, 0, p.y, W, "auraWarn", "Warn when no aura is up")) + 6)
-	p:Add(select(2, DBToggle(p, 0, p.y, W, "auraStrict", "Also warn when it isn't the assigned aura")) + 6)
-	p:Add(select(2, DBToggle(p, 0, p.y, W, "auraOnlyGrouped", "Only when in a group")) + 6)
-	p:Add(select(2, DBToggle(p, 0, p.y, W, "pbAura", "Cast the aura with the buff key")) + 14)
+	p:Add(Section(p, p.y, "Righteous Fury") + 2)
+	DBToggle(p, 0, p.y, HALF, "enabled", "Warn when it's missing")
+	p:Add(select(2, DBToggle(p, HALF, p.y, W - HALF, "sound", "Play a warning sound")) + 6)
+	DBToggle(p, 0, p.y, HALF, "world", "Also in party outside instances")
+	p:Add(select(2, DBToggle(p, HALF, p.y, W - HALF, "raid", "Also in raids")) + 10)
+
+	p:Add(Section(p, p.y, "Aura") + 2)
+	DBToggle(p, 0, p.y, HALF, "auraWarn", "Warn when no aura is up")
+	p:Add(select(2, DBToggle(p, HALF, p.y, W - HALF, "auraOnlyGrouped", "Only when in a group")) + 6)
+	DBToggle(p, 0, p.y, HALF, "auraStrict", "Also when it's not the assigned one")
+	p:Add(select(2, DBToggle(p, HALF, p.y, W - HALF, "pbAura", "Cast it with the buff key")) + 8)
 	p:Add(select(2, Cycle(p, p.y, "My aura", ns.AURAS,
 		function() return ns.db.auraChoice end,
 		function(v) ns.db.auraChoice = v end,
 		function() local w = ns.WantedAura and ns.WantedAura(); return w and ("using " .. w) or "" end)))
-	local n = Font(p, 12, C.dim)
-	n:SetPoint("TOPLEFT", 0, p.y - 4); n:SetPoint("RIGHT", p, "RIGHT")
-	n:SetText("When the buff key uses group assignments, the aura the group assigned you wins.")
-end
+	p:Add(UI.Note(p, p.y, "When the buff key uses group assignments, the aura the group assigned you wins.") + 6)
 
-local function BuildSeal()
-	local p = NewPage("Seal timer", "A vertical bar that empties while your seal runs out.")
-	local W = CONTENT_W
-	p:Add(select(2, DBToggle(p, 0, p.y, W, "seal", "Show the seal timer")) + 6)
-	p:Add(select(2, DBToggle(p, 0, p.y, W, "sealEmptyInCombat", "Show an empty bar in combat", "Reminds you to put a seal up when you have none.")) + 16)
-	p:Add(select(2, Slider(p, p.y, "Bar height", "sealHeight", 60, 600, 10, " px")) + 8)
+	p:Add(Section(p, p.y, "Seal timer") + 2)
+	DBToggle(p, 0, p.y, HALF, "seal", "Show the seal timer")
+	p:Add(select(2, DBToggle(p, HALF, p.y, W - HALF, "sealEmptyInCombat", "Empty bar in combat")) + 8)
+	p:Add(select(2, Slider(p, p.y, "Bar height", "sealHeight", 60, 600, 10, " px")) + 4)
 	p:Add(select(2, Slider(p, p.y, "Bar width", "sealWidth", 10, 60, 1, " px")))
+	p.selfBottom = p.y
 end
 
 local function BuildBlessings()
@@ -101,14 +99,13 @@ local function BuildCombat()
 	p:Add(select(2, DBToggle(p, 0, p.y, W, "judgeMissing", "Remind me when it's missing", "A dim icon in combat when your target has no Judgement from you.")) + 4)
 end
 
-local function BuildOverview()
-	local p = NewPage("Raid overview", "Each class you bless: how many miss it and the shortest time left. Click a row to bless that class.")
+-- the raid overview's settings, as a section on the Requests page (Requests.lua)
+function ns.OverviewSection(p)
 	local W = CONTENT_W
-	p:Add(select(2, DBToggle(p, 0, p.y, W, "ovEnabled", "Show the overview")) + 4)
-	p:Add(select(2, DBToggle(p, 0, p.y, W, "ovOnlyRaid", "Only in raids", "Off: also in a party.")) + 14)
-	local n = Font(p, 12, C.dim)
-	n:SetPoint("TOPLEFT", 0, p.y); n:SetPoint("RIGHT", p, "RIGHT")
-	n:SetText("Red = someone is missing it, gold = running low. In a raid a click casts the Greater Blessing on the whole class (needs Symbol of Kings). Clicks work out of combat only. Unlock frames to move it.")
+	p:Add(Section(p, p.y, "Raid overview") + 2)
+	DBToggle(p, 0, p.y, HALF, "ovEnabled", "Show the overview")
+	p:Add(select(2, DBToggle(p, HALF, p.y, W - HALF, "ovOnlyRaid", "Only in raids")) + 6)
+	p:Add(UI.Note(p, p.y, "Each class you bless: how many miss it and the shortest time left. Red = someone is missing it, gold = running low. A click blesses the class (in a raid the Greater Blessing, needs Symbol of Kings), out of combat. Unlock frames to move it."))
 end
 
 local function BuildReagents()
@@ -124,7 +121,7 @@ local function BuildReagents()
 end
 
 -- before the pages other modules added
-local mine = { BuildRF, BuildAura, BuildSeal, BuildCombat, BuildBlessings, BuildKey, BuildOverview, BuildReagents }
+local mine = { BuildSelf, BuildCombat, BuildBlessings, BuildKey, BuildReagents }
 for i, build in ipairs(mine) do table.insert(ns.optionPages, i, build) end
 
 Bound.InstallOptions(ns, {
