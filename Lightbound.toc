@@ -25,6 +25,7 @@ Overview.lua
 Reagents.lua
 Combat.lua
 Cleanse.lua
+Weapon.lua
 Trackers.lua
 Judgements.lua
 Requests.lua
