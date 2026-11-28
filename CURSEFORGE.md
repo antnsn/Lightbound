@@ -10,6 +10,10 @@ Lightbound buffs your party and raid with a single key, sorts out who blesses wh
 
 **Full guide with screenshots:** https://antnsn.github.io/Lightbound/
 
+## What's new in 5.3.0
+- **Weapon stone or oil** (new Weapon page, off by default): a card when your main hand has nothing on it. Click it for your best sharpening or weighted stone (the one that fits your weapon), Wizard Oil or Mana Oil.
+- **Cleanse** now comes from LibBound, so the other Bound addons have it too. Your settings, key and `/lb ignore` stay; the Cleanse page fits the window again.
+
 ## What's new in 5.2.0
 - **The buff key gives lower-level players the rank they can take**: someone more than 10 levels below your best rank of their blessing gets the best rank they can take (a level 22 gets Blessing of Might rank 4). Someone too low for any rank is skipped, and `/lb why` says why.
 - **Carrot on a Stick** now comes from LibBound, the same in every Bound addon; your settings stay.
@@ -113,6 +117,12 @@ Log in once with PallyPower still enabled. Lightbound copies your assignments an
 
 ## Changelog
 <!-- changelog:start -->
+### 5.3.0
+
+- **Weapon stone or oil** (new Weapon page, off by default): a card when your main hand has no temporary enchant. Click it to put on your best sharpening stone or weighted stone (it picks the one that fits your weapon), or the Wizard Oil or Mana Oil you choose. Says so when you have none in your bags. Out of combat only. From LibBound, the same card Ragebound has.
+- The Cleanse frame now comes from LibBound, so the other Bound addons can have it too (Spiritbound has it as Dispel). Your settings, your key and `/lb ignore` stay as they are. The Show and Layout sections on the Cleanse page are one now, so the page fits the window.
+- A player who joins the group in combat gets a ready cell in the Cleanse grid: the spare cells are now really made at login.
+
 ### 5.2.0
 
 - **Buff key: the right rank for lower-level players**: someone more than 10 levels below a rank of their blessing gets the best rank they can take (a level 22 gets Might rank 4); someone too low for any rank is skipped, and `/lb why` says why.
