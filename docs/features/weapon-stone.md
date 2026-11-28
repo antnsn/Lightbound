@@ -12,7 +12,7 @@ A sharpening stone or weighted stone adds damage to your weapon for 30 minutes. 
 ## What it does
 
 - **Nothing on your weapon.** When your main-hand weapon has no temporary enchant, a **Weapon stone** (or **Weapon oil**) card shows up.
-- **You choose what goes on.** On the **Weapon** page, **Put on** is one of:
+- **You choose what goes on.** On the **Weapon & camp** page, **Put on** is one of:
 
 | Choice | Item | Good for |
 | --- | --- | --- |
@@ -29,13 +29,13 @@ The card goes away as soon as the main hand has an enchant again.
 
 ## How to use it
 
-1. Type `/lb`, open the **Weapon** page and tick **Show when your main hand has no stone or oil**.
+1. Type `/lb`, open the **Weapon & camp** page and tick **Show when your main hand has no stone or oil**.
 2. Pick what to put on with **Put on** (click for the next choice, right-click for the one before).
 3. When the card shows, click it out of combat. Unlock frames to move it.
 
 ## Settings
 
-In `/lb`, page **Weapon**:
+In `/lb`, page **Weapon & camp**, section **Weapon stone or oil**:
 
 | Setting | Default | What it does |
 | --- | --- | --- |
