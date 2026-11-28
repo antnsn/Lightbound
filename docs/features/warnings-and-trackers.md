@@ -21,7 +21,7 @@ Small reminders for everything a paladin forgets mid-dungeon: a missing Righteou
 
 - A card with the aura you should have, when you have **no aura** up ("Not active, click to cast").
 - Optionally also when **the wrong aura** is up ("Retribution Aura is up instead").
-- The aura it asks for is the one you pick on the **Aura** page. In a raid where you have blessing assignments, the aura set for you in the [Blessings window](blessings-window.html) wins. If you haven't learned the chosen aura yet, it falls back to any aura you know.
+- The aura it asks for is the one you pick on the **Self buffs** page. In a raid where you have blessing assignments, the aura set for you in the [Blessings window](blessings-window.html) wins. If you haven't learned the chosen aura yet, it falls back to any aura you know.
 - Another paladin's aura on you doesn't count as yours.
 - It stays quiet while you rest in a city or inn.
 
@@ -64,8 +64,8 @@ One row of small icons, each with its own switch. Icons that don't apply right n
 ## How to use it
 
 1. Most of this works right after you install. Type `/lb` to change anything.
-2. Each warning has its own page in `/lb`: **Righteous Fury**, **Aura**, **Seal timer**, **Combat**, **My buffs**, **Trackers**, and **Extras** for Well-Rested and Well Fed.
-3. Set the aura you want on the **Aura** page, under **My aura**.
+2. The warnings have these pages in `/lb`: **Self buffs** (Righteous Fury, aura, seal timer), **Combat**, **My buffs**, **Trackers**, and **Extras** for Well-Rested and Well Fed.
+3. Set the aura you want on the **Self buffs** page, under **My aura**.
 4. On the **My buffs** page, tick the blessings you want to see on yourself.
 5. **Click** the Righteous Fury card, the aura card or a My buffs icon to cast that spell (out of combat).
 6. To move or resize any of these, unlock the frames with `/lb move`. See [Quality of life](quality-of-life.html#moving-and-resizing-frames).
@@ -74,37 +74,35 @@ One row of small icons, each with its own switch. Icons that don't apply right n
 
 ## Settings
 
-### Righteous Fury page
+### Self buffs page
 
-![Righteous Fury options page]({{ '/screenshots/options-righteous-fury.png' | relative_url }})
+Three sections: Righteous Fury, Aura and Seal timer.
+
+**Righteous Fury**
 
 | Setting | Default | What it does |
 | --- | --- | --- |
-| Warn when Righteous Fury is missing | On | The warning itself. |
+| Warn when it's missing | On | The warning itself. |
 | Also in party outside instances | On | Also in the open world. Not while resting in a city or inn. |
 | Also in raids | On | |
 | Play a warning sound | On | |
 
-### Aura page
-
-![Aura options page]({{ '/screenshots/options-aura.png' | relative_url }})
+**Aura**
 
 | Setting | Default | What it does |
 | --- | --- | --- |
 | Warn when no aura is up | On | |
-| Also warn when it isn't the assigned aura | Off | Also warns when another aura than the wanted one is up. |
+| Also when it's not the assigned one | Off | Also warns when another aura than the wanted one is up. |
 | Only when in a group | Off | |
-| Cast the aura with the buff key | On | The [buff key](buff-key.html) casts the aura before blessings. |
+| Cast it with the buff key | On | The [buff key](buff-key.html) casts the aura before blessings. |
 | My aura | Devotion | The aura you want. The text next to it shows which one is used right now. |
 
-### Seal timer page
-
-![Seal timer options page]({{ '/screenshots/options-seal-timer.png' | relative_url }})
+**Seal timer**
 
 | Setting | Default | What it does |
 | --- | --- | --- |
 | Show the seal timer | On | |
-| Show an empty bar in combat | On | The **NO SEAL** reminder. |
+| Empty bar in combat | On | The **NO SEAL** reminder. |
 | Bar height | 220 px | 60 to 600 px. |
 | Bar width | 22 px | 10 to 60 px. |
 

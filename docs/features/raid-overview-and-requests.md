@@ -51,22 +51,20 @@ These words count as a request:
 
 The message must be short: just the blessing ("kings", "might?", "bom me"), or the blessing plus a clear ask ("kings pls", "can i get wis"). Normal chat like "I might be late" is ignored.
 
-![Raid overview options page]({{ '/screenshots/options-raid-overview.png' | relative_url }})
 
 <!-- screenshot needed: the Blessing requests frame with two or three rows -->
 
 ## Settings
 
-In `/lb`, page **Raid overview**:
+In `/lb`, page **Requests & overview**, section **Raid overview**:
 
 | Setting | Default | What it does |
 | --- | --- | --- |
 | Show the overview | On | The frame itself. |
 | Only in raids | On | Off: also in a party. |
 
-In `/lb`, page **Requests**:
+In `/lb`, page **Requests & overview**, section **Requests**:
 
-![Requests options page]({{ '/screenshots/options-requests.png' | relative_url }})
 
 | Setting | Default | What it does |
 | --- | --- | --- |

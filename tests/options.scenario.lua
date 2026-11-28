@@ -10,9 +10,16 @@ wb.check(wb.shown("LightboundOptions"), "/lb opens the options")
 local titles = {}
 for _, p in ipairs(wb.ns.optionsState.pages) do titles[#titles + 1] = p.title end
 local list = table.concat(titles, ", ")
-wb.check(list:find("^Righteous Fury, Aura, Seal timer, Combat, My buffs, Buff key, Raid overview, Reagents, "),
+wb.check(list:find("^Self buffs, Combat, My buffs, Buff key, Reagents, "),
 	"Lightbound's own pages first: " .. list)
 wb.check(list:find("Extras, Skin$"), "the shared Extras and Skin last")
+wb.expect("15 pages after the merges (Self buffs, Raid, Requests & overview)", #titles, 15)
+-- every merged page fits the window (494 px)
+for _, p in ipairs(wb.ns.optionsState.pages) do
+	if p.title == "Self buffs" or p.title == "Raid" or p.title == "Requests & overview" then
+		wb.check(-p.frame.y <= 470, p.title .. " fits: " .. -p.frame.y .. " of 494 px")
+	end
+end
 wb.slash("/lb rested")
 wb.expect("/lb rested toggles Well-Rested", wb.saved("LightboundDB").wellRested, false)
 wb.slash("/lbrested")

@@ -369,14 +369,17 @@ end
 -- Options page --------------------------------------------------------------------
 ns.optionPages = ns.optionPages or {}
 ns.optionPages[#ns.optionPages + 1] = function(UI)
-	local p = UI.NewPage("Requests", "Shows who asked for a blessing in chat. Click a row to bless them.")
+	local p = UI.NewPage("Requests & overview", "Who asked for a blessing in chat, and who in the group misses one.")
 	local W = UI.CONTENT_W
+	local HALF = math.floor(W / 2)
+	p:Add(UI.Section(p, p.y, "Requests") + 2)
 	p:Add(select(2, UI.DBToggle(p, 0, p.y, W, "rqEnabled", "Show blessing requests",
-		"Whispers like \"kings pls\", \"bom\" or just \"buff\" become clickable rows.")) + 6)
-	p:Add(select(2, UI.DBToggle(p, 0, p.y, W, "rqChat", "Also read party, raid and say", "Off: whispers only.")) + 6)
+		"Whispers like \"kings pls\", \"bom\" or just \"buff\" become rows; click one to bless them.")) + 4)
 	p:Add(select(2, UI.DBToggle(p, 0, p.y, W, "rqGroupOnly", "Only from people in your group",
-		"Off: whispers from anyone count; clicking targets them by name first.")) + 6)
-	p:Add(select(2, UI.DBToggle(p, 0, p.y, W, "rqSound", "Sound on a new request")) + 6)
-	p:Add(select(2, UI.Slider(p, p.y, "Requests disappear after", "rqTTL", 15, 180, 5, " s")) + 8)
-	p:Add(select(2, UI.Slider(p, p.y, "Rows", "rqRows", 1, MAX_ROWS, 1, "")) + 8)
+		"Off: whispers from anyone count; clicking targets them by name first.")) + 4)
+	UI.DBToggle(p, 0, p.y, HALF, "rqChat", "Also read party, raid and say")
+	p:Add(select(2, UI.DBToggle(p, HALF, p.y, W - HALF, "rqSound", "Sound on a new request")) + 6)
+	p:Add(select(2, UI.Slider(p, p.y, "Requests disappear after", "rqTTL", 15, 180, 5, " s")) + 4)
+	p:Add(select(2, UI.Slider(p, p.y, "Rows", "rqRows", 1, MAX_ROWS, 1, "")) + 10)
+	ns.OverviewSection(p)
 end
