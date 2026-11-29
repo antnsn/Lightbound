@@ -1,5 +1,9 @@
 # Lightbound changelog
 
+## Unreleased
+
+- **Painted Exorcism**: the Exorcism alert shows as a painted skull in holy fire that burns, its eyes and mouth blazing, instead of the game's icon. **Painted Exorcism** on the Combat page switches back.
+
 ## 5.4.1 beta 1
 
 - **Unlock frames** in the options window steps the window aside so you can drag the frames; locking them brings it back. From LibBound.

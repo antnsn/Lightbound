@@ -39,7 +39,7 @@ Small reminders for everything a paladin forgets mid-dungeon: a missing Righteou
 ### Combat alerts
 
 - **HAMMER**: a big Hammer of Wrath icon with the game's proc glow and a sound, when your target is below 20% and Hammer of Wrath is ready.
-- **EXORCISM**: the same for Exorcism, when your target is undead or a demon and Exorcism is ready. It works even when Forever hides the creature type.
+- **EXORCISM**: the same for Exorcism, when your target is undead or a demon and Exorcism is ready. It works even when Forever hides the creature type. By default it shows as a **painted skull in holy fire** that burns, with its eyes blazing; untick **Painted Exorcism** for the game's icon.
 - **Judgement icon**: your Judgement on the target, with its name and the seconds left. In combat, when your target has no Judgement from you, a dim **Judge** icon reminds you.
 
 ![Your Judgement of the Crusader on the target, 9 seconds left]({{ '/screenshots/judgements-combat-light.png' | relative_url }})
@@ -116,6 +116,7 @@ Three sections: Righteous Fury, Aura and Seal timer.
 | --- | --- | --- |
 | Hammer of Wrath and Exorcism alert | On | Only when the spell is off cooldown. |
 | Play a sound when it shows | On | |
+| Painted Exorcism | On | The painted skull in holy fire instead of the game's icon. |
 | Show your Judgement on the target | On | Icon with seconds left. |
 | Remind me when it's missing | On | The dim **Judge** icon in combat. |
 

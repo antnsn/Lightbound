@@ -1,5 +1,6 @@
 -- Combat helpers:
 --  * Procs: big icon when Hammer of Wrath (target under 20%) or Exorcism (undead/demon target) can be cast.
+--    A spell with a painting (PAINTED; tools/react_art) shows it instead, moving, unless procArt is off.
 --  * Judgement: your Judgement on the target with time left, or a dim "Judge" icon when it's missing.
 -- The client decides when Hammer of Wrath is usable, so no health reading is needed.
 local _, ns = ...
@@ -33,6 +34,10 @@ local function Known(spell)
 	end)
 	return ok and info ~= nil
 end
+
+-- the maintainer's paintings with their life laid on (tools/react_art): a 4 s flipbook of 96 frames
+local PAINTED = { ["Exorcism"] = "Exorcism" }
+local PAINT_SIZE = 64
 
 -- icons for spells you may not have learned yet (only spells you know have a texture by name)
 local FALLBACK_ICON = { ["Hammer of Wrath"] = 132326, ["Exorcism"] = 135903, ["Judgement"] = 135959 }
@@ -131,16 +136,31 @@ local function UpdateProcs()
 	for i, icon in ipairs(procIcons) do
 		local spell = list[i]
 		if spell then
-			icon.tex:SetTexture(Texture(spell))
 			icon.label:SetText(spell == "Hammer of Wrath" and "HAMMER" or "EXORCISM")
 			icon:Show()
-			ProcGlow(icon, true)
+			local art = PAINTED[spell] and db.procArt ~= false and icon.paint
+			if art then
+				if icon.painted ~= PAINTED[spell] then
+					icon.paint.tex:SetTexture(ns.MEDIA .. PAINTED[spell] .. (icon.paint.loop and "Loop" or ""))
+					icon.painted = PAINTED[spell]
+				end
+				icon.paint:Show()
+				if icon.paint.loop and not icon.paint.loop:IsPlaying() then icon.paint.loop:Play() end
+				ProcGlow(icon, false)
+			else
+				icon.tex:SetTexture(Texture(spell))
+				if icon.paint then icon.paint:Hide(); if icon.paint.loop then icon.paint.loop:Stop() end end
+				ProcGlow(icon, true)
+			end
+			icon.tex:SetShown(not art); icon.glowTex:SetShown(not art)
+			if icon.border then icon.border:SetShown(not art) end
 			now[spell] = true
 			if not shown[spell] and db.procSound and not ns.unlocked then
 				PlaySound(SOUNDKIT and SOUNDKIT.ALARM_CLOCK_WARNING_3 or 12889, "Master")
 			end
 		else
 			ProcGlow(icon, false)
+			if icon.paint and icon.paint.loop then icon.paint.loop:Stop() end
 			icon:Hide()
 		end
 	end
@@ -251,10 +271,25 @@ local function MakeProcIcon(parent, i)
 	b:SetPoint("LEFT", (i - 1) * 60, 0)
 	b.tex = b:CreateTexture(nil, "ARTWORK")
 	b.tex:SetAllPoints(); b.tex:SetTexCoord(0.07, 0.93, 0.07, 0.93)
-	ns.UI.IconBorder(b)
+	b.border = ns.UI.IconBorder(b)
 	local glow = b:CreateTexture(nil, "OVERLAY")
 	glow:SetPoint("TOPLEFT", -3, 3); glow:SetPoint("BOTTOMRIGHT", 3, -3)
 	local g = ns.UI.C.glow; glow:SetColorTexture(g[1], g[2], g[3], 0.25)
+	b.glowTex = glow
+	-- the painted look: a little bigger than the icon, centred on it, the flipbook playing while shown
+	local paint = CreateFrame("Frame", nil, b)
+	paint:SetSize(PAINT_SIZE, PAINT_SIZE); paint:SetPoint("CENTER")
+	paint.tex = paint:CreateTexture(nil, "ARTWORK")
+	paint.tex:SetAllPoints()
+	pcall(function()
+		local ag = paint.tex:CreateAnimationGroup()
+		local fb = ag:CreateAnimation("FlipBook")
+		fb:SetFlipBookRows(8); fb:SetFlipBookColumns(16); fb:SetFlipBookFrames(96); fb:SetDuration(4)
+		ag:SetLooping("REPEAT")
+		paint.loop = ag
+	end)
+	paint:Hide()
+	b.paint = paint
 	b.label = b:CreateFontString(nil, "OVERLAY")
 	ns.UI.SetFont(b.label, "narrow", 11, "OUTLINE")
 	b.label:SetPoint("TOP", b, "BOTTOM", 0, -2)
