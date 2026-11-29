@@ -27,7 +27,7 @@ local DEFAULTS = {
 	pbSource = "Auto", pbGreater = true, pbRF = true, pbAura = true, freeAssign = false, minimap = true, minimapAngle = 220,
 	ovEnabled = true, ovOnlyRaid = true, ovPoint = { "CENTER", "UIParent", "CENTER", -380, 120 },
 	reagentBuy = true, reagentKings = 100, reagentDivinity = 5, reagentWarn = 20,
-	procEnabled = true, procSound = true, prPoint = { "CENTER", "UIParent", "CENTER", 0, 110 },
+	procEnabled = true, procSound = true, procArt = true, prPoint = { "CENTER", "UIParent", "CENTER", 0, 110 },
 	judgeEnabled = true, judgeMissing = true, jdPoint = { "CENTER", "UIParent", "CENTER", -90, 110 },
 	trEnabled = true, trReckoning = true, trReckoningSound = false, trConsecration = true, trHolyShock = true,
 	trHolyShockSound = false, trMana = true, trManaPct = 30, trManaSound = true,

@@ -93,7 +93,9 @@ local function BuildCombat()
 	p:Add(Section(p, p.y - 4, "Procs") + 2)
 	p:Add(select(2, DBToggle(p, 0, p.y, W, "procEnabled", "Hammer of Wrath and Exorcism alert",
 		"Hammer of Wrath when the target is under 20%, Exorcism on undead and demons. Only when off cooldown.")) + 4)
-	p:Add(select(2, DBToggle(p, 0, p.y, W, "procSound", "Play a sound when it shows")) + 14)
+	p:Add(select(2, DBToggle(p, 0, p.y, W, "procSound", "Play a sound when it shows")) + 4)
+	p:Add(select(2, DBToggle(p, 0, p.y, W, "procArt", "Painted Exorcism",
+		"A painted skull in holy fire, burning, instead of the game's icon. Untick for the plain icon.", function() ns.Refresh() end)) + 14)
 	p:Add(Section(p, p.y, "Judgement") + 2)
 	p:Add(select(2, DBToggle(p, 0, p.y, W, "judgeEnabled", "Show your Judgement on the target", "Icon with seconds left.")) + 4)
 	p:Add(select(2, DBToggle(p, 0, p.y, W, "judgeMissing", "Remind me when it's missing", "A dim icon in combat when your target has no Judgement from you.")) + 4)
