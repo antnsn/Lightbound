@@ -123,6 +123,10 @@ Log in once with PallyPower still enabled. Lightbound copies your assignments an
 
 ## Changelog
 <!-- changelog:start -->
+### 5.4.1 beta 1
+
+- **Unlock frames** in the options window steps the window aside so you can drag the frames; locking them brings it back. From LibBound.
+
 ### 5.4.0
 
 - **The Cleanse frame stays out of the way**: it only shows in combat, or when someone has a debuff you can remove (not in town while nobody needs it). Untick **Only in combat or when someone needs it** on the Cleanse page to keep it up.
