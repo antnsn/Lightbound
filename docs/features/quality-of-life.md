@@ -59,7 +59,7 @@ Turn it on and pick a trinket slot, and Lightbound puts Carrot on a Stick on whe
 
 **Moving frames**
 
-1. Type `/lb move`, Shift-click the minimap button, or click **Unlock frames** at the bottom of the `/lb` window.
+1. Type `/lb move`, Shift-click the minimap button, or click **Unlock frames** at the bottom of the `/lb` window. The window steps aside while you drag and comes back when you lock.
 2. Drag frames into place. Scroll on a frame to resize it.
 3. Click **Lock** on the bar at the top, or type `/lb move` again.
 4. Made a mess? `/lb reset` (or **Reset positions** in `/lb`) puts everything back.
