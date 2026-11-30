@@ -10,6 +10,9 @@ Lightbound buffs your party and raid with a single key, sorts out who blesses wh
 
 **Full guide with screenshots:** https://antnsn.github.io/Lightbound/
 
+## What's new in 5.4.2
+- **Riding or in town**: the aura, Righteous Fury and buff cards can wait while you're mounted or in a city or inn (Skin page, General; off by default).
+
 ## What's new in 5.4.1
 - **Painted Exorcism**: the Exorcism alert is a painted skull in holy fire, its eyes and mouth blazing (Combat page; untick for the game's icon).
 - **Unlock frames** steps the options window aside while you drag.
@@ -128,6 +131,10 @@ Log in once with PallyPower still enabled. Lightbound copies your assignments an
 
 ## Changelog
 <!-- changelog:start -->
+### 5.4.2
+
+- **Hide buff cards while mounted** and **in cities and inns** (Skin page, General; both off by default): the buff cards and their warnings wait until you get off or leave town. From LibBound.
+
 ### 5.4.1
 
 - **Painted Exorcism**: the Exorcism alert shows as a painted skull in holy fire that burns, its eyes and mouth blazing, instead of the game's icon. **Painted Exorcism** on the Combat page switches back.
