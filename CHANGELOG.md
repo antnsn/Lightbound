@@ -1,5 +1,9 @@
 # Lightbound changelog
 
+## Unreleased
+
+- **Hide buff cards while mounted** and **in cities and inns** (Skin page, General; both off by default): the buff cards and their warnings wait until you get off or leave town. From LibBound.
+
 ## 5.4.1
 
 - **Painted Exorcism**: the Exorcism alert shows as a painted skull in holy fire that burns, its eyes and mouth blazing, instead of the game's icon. **Painted Exorcism** on the Combat page switches back.

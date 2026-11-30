@@ -92,6 +92,7 @@ Best effort: Forever doesn't let addons read the combat log or your buffs in com
 - **Trackers row:** Reckoning stacks (gold at 4), Consecration countdown, Holy Shock cooldown, and a Judgement of Wisdom reminder when your mana runs low
 - **Weapon stone or oil.** A card when your main hand has none on it; click to put on your best sharpening or weighted stone, Wizard Oil or Mana Oil.
 - **Well-Rested** and **Well Fed** warnings before they run out, so you keep the levelling bonuses on Forever
+- **Riding or in town**: the aura, Righteous Fury and buff cards can wait while you're mounted or in a city or inn (Skin page, off by default).
 - **Camp Benefits**: a countdown before the campfire buff runs out, and which ticked camp features it lacks.
 
 ## Look

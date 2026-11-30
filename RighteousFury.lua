@@ -56,7 +56,7 @@ function M:Refresh()
 		f:Glow(false); f:SetAlpha(1); f:Show(); shown = false
 		return
 	end
-	if ShouldWarn() then
+	if ShouldWarn() and not (ns.BuffsAway and ns.BuffsAway()) then -- riding or in town: later (LibBound)
 		if not shown then
 			f:Show(); f:Glow(true)
 			if ns.db.sound then PlaySound(SOUNDKIT.RAID_WARNING, "Master") end
@@ -79,12 +79,14 @@ function M:Init()
 	ns.ApplyPoint(f, "rfPoint")
 
 	for _, e in ipairs({ "PLAYER_ENTERING_WORLD", "ZONE_CHANGED_NEW_AREA", "GROUP_ROSTER_UPDATE", "PLAYER_ALIVE",
-		"PLAYER_UNGHOST", "PLAYER_DEAD", "SPELLS_CHANGED", "PLAYER_REGEN_ENABLED", "PLAYER_UPDATE_RESTING" }) do
+		"PLAYER_UNGHOST", "PLAYER_DEAD", "SPELLS_CHANGED", "PLAYER_REGEN_ENABLED", "PLAYER_UPDATE_RESTING",
+		"PLAYER_MOUNT_DISPLAY_CHANGED" }) do
 		f:RegisterEvent(e)
 	end
 	f:RegisterUnitEvent("UNIT_AURA", "player")
 	f:RegisterUnitEvent("UNIT_SPELLCAST_SUCCEEDED", "player")
 	f:SetScript("OnEvent", function(_, event, _, _, spellID)
+		if event == "PLAYER_MOUNT_DISPLAY_CHANGED" then C_Timer.After(0.3, function() M:Update() end) end -- IsMounted can lag
 		if event == "UNIT_SPELLCAST_SUCCEEDED" then
 			if ns.SpellName(spellID) == SPELL_NAME then hasRF = true end
 		end
