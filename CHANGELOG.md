@@ -1,6 +1,6 @@
 # Lightbound changelog
 
-## Unreleased
+## 5.4.1
 
 - **Painted Exorcism**: the Exorcism alert shows as a painted skull in holy fire that burns, its eyes and mouth blazing, instead of the game's icon. **Painted Exorcism** on the Combat page switches back.
 
