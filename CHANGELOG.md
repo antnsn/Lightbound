@@ -1,5 +1,9 @@
 # Lightbound changelog
 
+## Unreleased
+
+- Option descriptions that wrap to a third line no longer run into the switch below. From LibBound.
+
 ## 5.4.2
 
 - **Hide buff cards while mounted** and **in cities and inns** (Skin page, General; both off by default): the buff cards and their warnings wait until you get off or leave town. From LibBound.
