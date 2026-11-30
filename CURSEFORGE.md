@@ -10,6 +10,10 @@ Lightbound buffs your party and raid with a single key, sorts out who blesses wh
 
 **Full guide with screenshots:** https://antnsn.github.io/Lightbound/
 
+## What's new in 5.4.1
+- **Painted Exorcism**: the Exorcism alert is a painted skull in holy fire, its eyes and mouth blazing (Combat page; untick for the game's icon).
+- **Unlock frames** steps the options window aside while you drag.
+
 ## What's new in 5.4.0
 - **Fewer option pages (19 to 15)**: Righteous Fury, Aura and Seal timer are one page, **Self buffs**; Judgements and Cooldowns are **Raid**; Raid overview sits on **Requests & overview**. Same settings.
 - **Camp Benefits** (on the Weapon page, now **Weapon & camp**): a warning before Forever's campfire buff runs out, and which ticked camp features the campfire lacks.
@@ -123,6 +127,10 @@ Log in once with PallyPower still enabled. Lightbound copies your assignments an
 
 ## Changelog
 <!-- changelog:start -->
+### 5.4.1
+
+- **Painted Exorcism**: the Exorcism alert shows as a painted skull in holy fire that burns, its eyes and mouth blazing, instead of the game's icon. **Painted Exorcism** on the Combat page switches back.
+
 ### 5.4.1 beta 1
 
 - **Unlock frames** in the options window steps the window aside so you can drag the frames; locking them brings it back. From LibBound.
