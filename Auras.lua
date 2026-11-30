@@ -99,7 +99,8 @@ function M:Refresh()
 		f:SetTitle((want or "Devotion") .. " Aura"); f:SetStatus("Not active, click to cast", true)
 		f:Glow(false); f:Show() return
 	end
-	local show = db.auraWarn and want and Applies()
+	-- riding or in town with Hide buff cards while mounted / in cities on (LibBound): later
+	local show = db.auraWarn and want and Applies() and not (ns.BuffsAway and ns.BuffsAway())
 		and (active == false or (db.auraStrict and active and active ~= want))
 	if show then
 		f:SetIcon(Texture(want .. " Aura"))
@@ -122,10 +123,11 @@ function M:Init()
 	ns.ApplyPoint(f, "auPoint")
 	local ev = CreateFrame("Frame")
 	for _, e in ipairs({ "PLAYER_ENTERING_WORLD", "GROUP_ROSTER_UPDATE", "PLAYER_REGEN_ENABLED", "PLAYER_UPDATE_RESTING",
-		"PLAYER_DEAD", "PLAYER_ALIVE", "PLAYER_UNGHOST", "SPELLS_CHANGED" }) do ev:RegisterEvent(e) end
+		"PLAYER_DEAD", "PLAYER_ALIVE", "PLAYER_UNGHOST", "SPELLS_CHANGED", "PLAYER_MOUNT_DISPLAY_CHANGED" }) do ev:RegisterEvent(e) end
 	ev:RegisterUnitEvent("UNIT_AURA", "player")
 	ev:RegisterUnitEvent("UNIT_SPELLCAST_SUCCEEDED", "player")
 	ev:SetScript("OnEvent", function(_, event, _, _, spellID)
+		if event == "PLAYER_MOUNT_DISPLAY_CHANGED" then C_Timer.After(0.3, function() M:Update() end) end -- IsMounted can lag
 		if event == "UNIT_SPELLCAST_SUCCEEDED" then
 			local name = ns.SpellName(spellID)
 			local key = name and name:match("^(.+) Aura$")

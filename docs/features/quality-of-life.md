@@ -103,3 +103,9 @@ Unlocking, locking, moving, resizing and resetting frames all wait until you lea
 **"Not enough money" or "no bag space" in chat** means Lightbound bought less than you asked for, or nothing. Make room or bring gold.
 
 **The Blessings window and the options window** are moved by dragging their title bar, not with unlock.
+
+## Riding and in town
+
+On the **Skin** page, under **General**: **Hide buff cards while mounted** and **Hide them in
+cities and inns** (both off by default). While one applies, every buff card (also the aura and Righteous Fury cards) and its warnings
+wait; a warning that was due comes when you get off or leave town.
