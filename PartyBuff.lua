@@ -8,7 +8,8 @@ if not ns.isPaladin then return end -- not a paladin: load nothing (see Core.lua
 
 ns.CLASSES = { "WARRIOR", "PALADIN", "HUNTER", "ROGUE", "PRIEST", "SHAMAN", "MAGE", "WARLOCK", "DRUID" }
 ns.CHOICES = { "None", "Might", "Wisdom", "Kings", "Salvation", "Light", "Sanctuary" }
-local DURATION, GREATER_DURATION = 300, 900 -- normal 5 min, Greater 15 min
+-- both last an hour on Forever (5 and 15 min in Classic; wowhead Forever spellbook changes)
+local DURATION, GREATER_DURATION = 3600, 3600
 local SYMBOL_OF_KINGS = 21177
 local BUTTON = "LightboundPartyBuffButton"
 

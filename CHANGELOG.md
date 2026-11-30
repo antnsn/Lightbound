@@ -1,7 +1,8 @@
 # Lightbound changelog
 
-## Unreleased
+## 5.4.3
 
+- **Blessings last an hour on Forever** (normal and Greater): the time left Lightbound remembers after a cast was still 5 and 15 minutes.
 - Option descriptions that wrap to a third line no longer run into the switch below. From LibBound.
 
 ## 5.4.2
