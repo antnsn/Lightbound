@@ -10,6 +10,10 @@ Lightbound buffs your party and raid with a single key, sorts out who blesses wh
 
 **Full guide with screenshots:** https://antnsn.github.io/Lightbound/
 
+## What's new in 5.4.3
+- **Blessings last an hour on Forever**: the time Lightbound remembers after a cast now matches (it assumed 5 and 15 minutes).
+- Option descriptions no longer run into the switch below.
+
 ## What's new in 5.4.2
 - **Riding or in town**: the aura, Righteous Fury and buff cards can wait while you're mounted or in a city or inn (Skin page, General; off by default).
 
@@ -131,6 +135,11 @@ Log in once with PallyPower still enabled. Lightbound copies your assignments an
 
 ## Changelog
 <!-- changelog:start -->
+### 5.4.3
+
+- **Blessings last an hour on Forever** (normal and Greater): the time left Lightbound remembers after a cast was still 5 and 15 minutes.
+- Option descriptions that wrap to a third line no longer run into the switch below. From LibBound.
+
 ### 5.4.2
 
 - **Hide buff cards while mounted** and **in cities and inns** (Skin page, General; both off by default): the buff cards and their warnings wait until you get off or leave town. From LibBound.
