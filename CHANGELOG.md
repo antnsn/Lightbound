@@ -1,6 +1,6 @@
 # Lightbound changelog
 
-## Unreleased
+## 5.4.4
 
 - **Right-click a card to dismiss it** until it is fixed: it stays away through a fight or a ride, and comes back the next time it is needed. A right-click never casts. From LibBound 62.
 
