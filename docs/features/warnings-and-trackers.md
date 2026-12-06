@@ -61,6 +61,10 @@ One row of small icons, each with its own switch. Icons that don't apply right n
 - Well Fed also tells you when it is gone.
 - Optionally, a card stays up after the buff is gone ("Buff has run out"), with one rebuff warning.
 
+### Dismiss a card
+
+Right-click a card to make it go away until the problem is fixed. It stays away through a fight, a ride or a trip through town; once the problem is fixed (the buff is back up, for example), the dismissal is over and the card comes back the next time it is needed. A right-click never casts. Left clicks on a card still cast where the card casts, and otherwise go through to whatever is behind it. `/lb unlock` shows dismissed cards too, so you can place them.
+
 ## How to use it
 
 1. Most of this works right after you install. Type `/lb` to change anything.

@@ -1,5 +1,9 @@
 # Lightbound changelog
 
+## Unreleased
+
+- **Right-click a card to dismiss it** until it is fixed: it stays away through a fight or a ride, and comes back the next time it is needed. A right-click never casts. From LibBound 62.
+
 ## 5.4.3
 
 - **Blessings last an hour on Forever** (normal and Greater): the time left Lightbound remembers after a cast was still 5 and 15 minutes.
