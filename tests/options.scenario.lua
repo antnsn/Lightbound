@@ -10,15 +10,40 @@ wb.check(wb.shown("LightboundOptions"), "/lb opens the options")
 local titles = {}
 for _, p in ipairs(wb.ns.optionsState.pages) do titles[#titles + 1] = p.title end
 local list = table.concat(titles, ", ")
-wb.check(list:find("^Self buffs, Combat, My buffs, Buff key, Reagents, "),
-	"Lightbound's own pages first: " .. list)
+-- the sidebar in three groups (You, Group, General), in the order Options.lua lists them
+wb.expect("pages in sidebar order", list, "Self buffs, Combat, My buffs, Reagents, Weapon & camp, Twist, "
+	.. "Buff key, Cleanse, Raid, Requests & overview, Announce, Tanks, Trackers, Extras, Skin")
 wb.check(list:find("Extras, Skin$"), "the shared Extras and Skin last")
 wb.expect("15 pages after the merges (Self buffs, Raid, Requests & overview)", #titles, 15)
--- every merged page fits the window (494 px)
+-- every page fits the window (494 px; pages don't scroll)
 for _, p in ipairs(wb.ns.optionsState.pages) do
-	if p.title == "Self buffs" or p.title == "Raid" or p.title == "Requests & overview" then
+	if p.frame.y then
 		wb.check(-p.frame.y <= 470, p.title .. " fits: " .. -p.frame.y .. " of 494 px")
 	end
+end
+-- a setting that needs another greys out while that one is off
+local db = wb.saved("LightboundDB")
+local function RowOf(page, label)
+	for _, c in ipairs(wb.ns.optionsState.controls) do
+		if c.depends ~= nil and c:GetParent() == page then
+			for _, r in ipairs({ c:GetRegions() }) do
+				if r.GetText and r:GetText() == label then return c end
+			end
+		end
+	end
+end
+local selfPage
+for _, p in ipairs(wb.ns.optionsState.pages) do if p.title == "Self buffs" then selfPage = p.frame end end
+local soundRow = RowOf(selfPage, "Warning sound")
+wb.check(soundRow and soundRow.depends, "Warning sound depends on the Righteous Fury warning")
+if soundRow then
+	db.enabled = false; soundRow.Sync()
+	wb.expect("greyed out while the warning is off", soundRow.off, true)
+	local before = db.sound
+	soundRow:GetScript("OnClick")(soundRow)
+	wb.expect("and a click changes nothing", db.sound, before)
+	db.enabled = true; soundRow.Sync()
+	wb.expect("back when the warning is on", soundRow.off, false)
 end
 wb.slash("/lb rested")
 wb.expect("/lb rested toggles Well-Rested", wb.saved("LightboundDB").wellRested, false)

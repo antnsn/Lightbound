@@ -11,7 +11,9 @@ local M = {}
 ns.modules[#ns.modules + 1] = M
 
 local DI, REZ = "Divine Intervention", "Redemption"
-local MAX_ROWS, ROW_W, ROW_H, HEAD_H = 10, 180, 20, 22
+-- small-panel layout (Cooldowns, Requests, Cleanse): title at (8, -6), rows from HEAD_H down,
+-- ROW_X from the edges, the name 8 px from the frame's left like the title
+local MAX_ROWS, ROW_W, ROW_H, HEAD_H, ROW_X = 10, 180, 20, 24, 6
 local HEALER = { PRIEST = 1, DRUID = 2, SHAMAN = 3, PALADIN = 4 } -- listed first, in this order
 local PLACEHOLDER = { "PRIEST", "DRUID", "SHAMAN", "PALADIN" }
 
@@ -183,7 +185,7 @@ local function Configure()
 		row:SetShown(show)
 		if show then shownRows = shownRows + 1 end
 	end
-	frame:SetHeight(HEAD_H + math.max(shownRows, 1) * (ROW_H + 2) + 6)
+	frame:SetHeight(HEAD_H + math.max(shownRows, 1) * (ROW_H + 2) - 2 + ROW_X)
 end
 
 -- safe in combat: only text, colors and alpha
@@ -259,30 +261,28 @@ function M:Init()
 	frame:SetFrameStrata("LOW")
 	frame:Hide()
 	ns.UI.Box(frame, 0.85)
-	local icon = frame:CreateTexture(nil, "ARTWORK")
-	icon:SetSize(14, 14); icon:SetPoint("TOPLEFT", 6, -4)
-	icon:SetTexture(Texture(DI)); icon:SetTexCoord(0.08, 0.92, 0.08, 0.92)
-	local title = ns.UI.FrameTitle(frame)
-	title:SetPoint("LEFT", icon, "RIGHT", 4, 0)
-	title:SetText(DI)
+	local title = ns.UI.FrameTitle(frame, true)
+	local tex = Texture(DI) -- the spell icon inline, so the title keeps the shared spot
+	title:SetText(tex and ("|T" .. tex .. ":13:13:0:0:64:64:5:59:5:59|t " .. DI) or DI)
 	ns.MakeMovable(frame, "diPoint")
 	ns.ApplyPoint(frame, "diPoint")
 
 	local clicks = GetCVarBool and GetCVarBool("ActionButtonUseKeyDown") and "AnyDown" or "AnyUp"
 	for i = 1, MAX_ROWS do
 		local row = CreateFrame("Button", "LightboundDIRow" .. i, frame, "SecureActionButtonTemplate")
-		row:SetSize(ROW_W - 8, ROW_H)
-		row:SetPoint("TOPLEFT", 4, -HEAD_H - (i - 1) * (ROW_H + 2))
+		row:SetSize(ROW_W - ROW_X * 2, ROW_H)
+		row:SetPoint("TOPLEFT", ROW_X, -HEAD_H - (i - 1) * (ROW_H + 2))
 		row:RegisterForClicks(clicks)
 		row:SetAttribute("checkselfcast", false)
 		row:SetAttribute("checkfocuscast", false)
 		row:SetAttribute("shift-type*", "none") -- shift-click pins (PostClick) instead of casting
 		ns.UI.RowBg(row)
 		row.pin = row:CreateTexture(nil, "ARTWORK")
-		row.pin:SetPoint("TOPLEFT"); row.pin:SetPoint("BOTTOMLEFT"); row.pin:SetWidth(3)
+		-- the pin mark sits in the margin left of the row, clear of the name
+		row.pin:SetPoint("TOPRIGHT", row, "TOPLEFT", -1, 0); row.pin:SetPoint("BOTTOMRIGHT", row, "BOTTOMLEFT", -1, 0); row.pin:SetWidth(3)
 		row.pin:SetColorTexture(unpack(ns.UI.C.accent)); row.pin:Hide()
 		row.name = row:CreateFontString(nil, "OVERLAY")
-		ns.UI.SetFont(row.name, "narrow", 13); row.name:SetPoint("LEFT", 8, 0)
+		ns.UI.SetFont(row.name, "narrow", 13); row.name:SetPoint("LEFT", 2, 0)
 		row.state = row:CreateFontString(nil, "OVERLAY")
 		ns.UI.SetFont(row.state, "narrow", 12); row.state:SetPoint("RIGHT", -6, 0)
 		row.name:SetPoint("RIGHT", row.state, "LEFT", -4, 0); row.name:SetJustifyH("LEFT")
@@ -336,20 +336,27 @@ end
 ns.optionPages = ns.optionPages or {}
 ns.optionPages[#ns.optionPages + 1] = function(UI)
 	local p = UI.NewPage("Announce", "Divine Intervention target picker and chat announcements.")
-	local W = UI.CONTENT_W
-	p:Add(UI.Section(p, p.y, "Divine Intervention") + 6)
+	local W, IND = UI.CONTENT_W, 22
+	local HALF = math.floor(W / 2)
+	-- a setting that only matters while `key` is on: indented under it, greyed out while it's off
+	local function Dep(key, y, label)
+		local row, h = UI.DBToggle(p, IND, y, W - IND, label[1], label[2])
+		row:SetDepends(function() return ns.db[key] end)
+		return h
+	end
+	p:Add(UI.Section(p, p.y, "Divine Intervention") + 2)
 	p:Add(select(2, UI.DBToggle(p, 0, p.y, W, "diEnabled", "Show the target picker in raids",
-		"Click a healer to cast Divine Intervention on them. Shift-click pins a preferred target at the top.")) + 6)
-	p:Add(select(2, UI.DBToggle(p, 0, p.y, W, "diParty", "Also in parties")) + 6)
-	p:Add(select(2, UI.Slider(p, p.y, "Picker rows", "diRows", 1, MAX_ROWS, 1, "")) + 8)
-	p:Add(select(2, UI.DBToggle(p, 0, p.y, W, "diAnnounce", "Announce Divine Intervention in chat")) + 6)
-	p:Add(select(2, UI.DBToggle(p, 0, p.y, W, "diWarning", "Use raid warning when you're leader or assist")) + 6)
-	p:Add(UI.Section(p, p.y, "Redemption") + 6)
-	p:Add(select(2, UI.DBToggle(p, 0, p.y, W, "rezAnnounce", "Announce resurrections",
-		"\"Resurrecting <name>\" in party or raid chat when you start casting Redemption.")) + 6)
-	p:Add(select(2, UI.DBToggle(p, 0, p.y, W, "rezWhisper", "Also whisper the target")) + 6)
-	p:Add(UI.Section(p, p.y, "Drinking") + 6)
+		"Click a healer to cast it on them. Shift-click pins one at the top.")) + 2)
+	p:Add(Dep("diEnabled", p.y, { "diParty", "Also in parties" }) + 4)
+	p:Add(select(2, UI.Slider(p, p.y, "Picker rows", "diRows", 1, MAX_ROWS, 1, "")) + 6)
+	p:Add(select(2, UI.DBToggle(p, 0, p.y, W, "diAnnounce", "Announce Divine Intervention in chat")) + 2)
+	p:Add(Dep("diAnnounce", p.y, { "diWarning", "Use raid warning when you're leader or assist" }) + 6)
+	p:Add(UI.Section(p, p.y, "Redemption") + 2)
+	-- side by side: the whisper works without the chat line (OnRez)
+	UI.DBToggle(p, 0, p.y, HALF, "rezAnnounce", "Announce resurrections", "\"Resurrecting <name>\" on cast.")
+	p:Add(select(2, UI.DBToggle(p, HALF, p.y, W - HALF, "rezWhisper", "Whisper the target")) + 20)
+	p:Add(UI.Section(p, p.y, "Drinking") + 2)
 	p:Add(select(2, UI.DBToggle(p, 0, p.y, W, "drinkAnnounce", "Say when you drink *",
-		"\"Drinking\" in party chat in a group. * Best effort: found by the drink buff's name.")) + 6)
-	p:Add(select(2, UI.DBToggle(p, 0, p.y, W, "drinkInstanceOnly", "Only in dungeons and raids")) + 6)
+		"\"Drinking\" in party chat. * Best effort: found by the drink buff's name.")) + 2)
+	p:Add(Dep("drinkAnnounce", p.y, { "drinkInstanceOnly", "Only in dungeons and raids" }))
 end

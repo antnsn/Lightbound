@@ -14,6 +14,7 @@ local TANK_H, TANK_CELL = 30, 24 -- the tank line under your row
 local CELL_Y = -(ROW_H - CELL) / 2 -- cells sit in the top ROW_H of a row (your row is taller)
 local SALVATION = 4
 local HEADER_H, FOOTER_H, COLS_Y = 44, 56, 70
+local EMPTY_H = 58 -- the "Not in a group" block under the table when you're solo
 
 local CLASS_ICON = {
 	"Interface\\Icons\\ClassIcon_Warrior", "Interface\\Icons\\ClassIcon_Rogue", "Interface\\Icons\\ClassIcon_Priest",
@@ -580,14 +581,26 @@ end
 
 local SetTab -- defined in Build
 
+-- solo: a centred "Not in a group" block under the table (your own row stays above it).
+-- Returns the extra height it takes.
+local function EmptyState(tableH, line)
+	local solo = not IsInGroup()
+	win.empty:SetShown(solo)
+	if not solo then return 0 end
+	win.empty:ClearAllPoints()
+	win.empty:SetPoint("TOPLEFT", PAD, -COLS_Y - 16 - tableH - 8)
+	win.empty.line:SetText(line)
+	return EMPTY_H
+end
+
 function Refresh()
 	if not win or not win:IsShown() then return end
 	local UI = ns.UI
 	if ns.db.rwTab == "players" then
 		local h = RefreshPlayers()
-		win:SetHeight(COLS_Y + 34 + h + FOOTER_H + 10)
-		win.status:SetText(IsInGroup() and "Your blessing for each player. Grey follows the class, gold is for that player only."
-			or "Not in a group: players show up here when you group.")
+		local extra = EmptyState(h, "Players show up here when you group.")
+		win:SetHeight(COLS_Y + 34 + h + extra + FOOTER_H + 10)
+		win.status:SetText(IsInGroup() and "Your blessing for each player. Grey follows the class, gold is for that player only." or "")
 		return
 	end
 	local list = ns.GroupPaladins()
@@ -681,13 +694,14 @@ function Refresh()
 			popup:Hide()
 		end
 	end
-	win:SetHeight(COLS_Y + 34 + y + FOOTER_H + 10)
+	local extra = EmptyState(y, "Your row is what the buff key casts. Other paladins show up here when you group.")
+	win:SetHeight(COLS_Y + 34 + y + extra + FOOTER_H + 10)
 	win.open.Sync()
 	local status
 	if ns.GroupPassive() then
 		status = "PallyPower is loaded: Lightbound only reads its assignments. Remove PallyPower to sync from here."
 	elseif not IsInGroup() then
-		status = "Not in a group: your row is what the buff key casts. Other paladins show up here when you group."
+		status = "" -- the empty state under your row says it
 	elseif ns.IsGroupLeader(me) then
 		status = "You are leader or assist: you can change every row."
 	else
@@ -725,11 +739,29 @@ local function Build()
 	local logo = head:CreateTexture(nil, "ARTWORK"); logo:SetSize(34, 34); logo:SetPoint("LEFT", 8, -2)
 	logo:SetTexture(UI.MEDIA .. "Logo64")
 	local title = UI.Title(head, 15); title:SetPoint("LEFT", logo, "RIGHT", 6, 0); title:SetText("Lightbound")
-	-- tabs: the class grid, or one line per player
-	local tabPlayers = UI.Button(head, "Players", 90, 24)
-	tabPlayers:SetPoint("RIGHT", -40, 0)
-	local tabClasses = UI.Button(head, "Classes", 90, 24)
-	tabClasses:SetPoint("RIGHT", tabPlayers, "LEFT", -6, 0)
+	-- tabs: the class grid, or one line per player. Real tabs, not buttons: the selected one has
+	-- accent text, a 2 px accent line on the header's edge and the selected fill; the other dim text
+	-- only, brighter on hover
+	local function Tab(text)
+		local t = CreateFrame("Button", nil, head)
+		t:SetSize(84, HEADER_H - 10)
+		t.bg = UI.Tex(t, "BACKGROUND", C.selected); t.bg:SetAllPoints()
+		t.line = UI.Tex(t, "ARTWORK", C.accent)
+		t.line:SetPoint("BOTTOMLEFT"); t.line:SetPoint("BOTTOMRIGHT"); t.line:SetHeight(2)
+		t.text = UI.Font(t, 14, C.dim); t.text:SetPoint("CENTER", 0, -1); t.text:SetText(text)
+		t.SetSelected = function(self, on)
+			self.selected = on
+			self.bg:SetShown(on); self.line:SetShown(on)
+			self.text:SetTextColor(unpack(on and C.accent or C.dim))
+		end
+		t:SetScript("OnEnter", function(self) if not self.selected then self.text:SetTextColor(unpack(C.text)) end end)
+		t:SetScript("OnLeave", function(self) if not self.selected then self.text:SetTextColor(unpack(C.dim)) end end)
+		return t
+	end
+	local tabPlayers = Tab("Players")
+	tabPlayers:SetPoint("BOTTOMRIGHT", head, "BOTTOMRIGHT", -40, 0)
+	local tabClasses = Tab("Classes")
+	tabClasses:SetPoint("BOTTOMRIGHT", tabPlayers, "BOTTOMLEFT", -2, 0)
 	win.tabs = { classes = tabClasses, players = tabPlayers }
 	tabClasses:SetScript("OnClick", function() SetTab("classes") end)
 	tabPlayers:SetScript("OnClick", function() SetTab("players") end)
@@ -817,10 +849,19 @@ local function Build()
 		win.cols:SetShown(not players); win.body:SetShown(not players)
 		win.pcols:SetShown(players); pScroll:SetShown(players)
 		if popup then popup:Hide() end
-		win.tabs.classes:SetAlpha(players and 0.6 or 1)
-		win.tabs.players:SetAlpha(players and 1 or 0.6)
+		win.tabs.classes:SetSelected(not players)
+		win.tabs.players:SetSelected(players)
 		Refresh()
 	end
+
+	-- the empty state (EmptyState places it under the table)
+	win.empty = CreateFrame("Frame", nil, win)
+	win.empty:SetSize(TOTAL_W, EMPTY_H - 8)
+	local et = UI.Title(win.empty, 15); et:SetPoint("TOP", 0, -6); et:SetText("Not in a group")
+	win.empty.line = UI.Font(win.empty, 12, C.dim)
+	win.empty.line:SetPoint("TOP", et, "BOTTOM", 0, -6); win.empty.line:SetWidth(TOTAL_W - 40)
+	win.empty.line:SetJustifyH("CENTER")
+	win.empty:Hide()
 
 	win.status = UI.Font(footer, 11, C.dim)
 	win.status:SetPoint("BOTTOMLEFT", 16, 6); win.status:SetPoint("RIGHT", -16, 0)

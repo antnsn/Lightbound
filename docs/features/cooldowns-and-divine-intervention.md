@@ -52,8 +52,8 @@ In `/lb`, page **Raid**, section **Cooldowns**:
 | Setting | Default | What it does |
 | --- | --- | --- |
 | Show the cooldowns frame | On | The frame itself. |
-| Only in raids | Off | Off: also in a party. |
-| Include my own row | On | Your row, including Forbearance. |
+| Only in raids | Off | Off: also in a party. Needs the frame. |
+| Include my own row | On | Your row, including Forbearance. In combat it keeps the last known times. Needs the frame. |
 
 In `/lb`, page **Announce**:
 
@@ -64,24 +64,24 @@ In `/lb`, page **Announce**:
 | Setting | Default | What it does |
 | --- | --- | --- |
 | Show the target picker in raids | On | The picker. |
-| Also in parties | Off | Show the picker in a party too. |
+| Also in parties | Off | Show the picker in a party too. Needs the picker. |
 | Picker rows | 6 | How many players the picker lists, 1 to 10. |
 | Announce Divine Intervention in chat | On | |
-| Use raid warning when you're leader or assist | On | |
+| Use raid warning when you're leader or assist | On | Needs the announcement. |
 
 **Redemption**
 
 | Setting | Default | What it does |
 | --- | --- | --- |
 | Announce resurrections | On | "Resurrecting *name*" in party or raid chat when you start casting Redemption. |
-| Also whisper the target | Off | Whispers "Resurrecting you" to the player. |
+| Whisper the target | Off | Whispers "Resurrecting you" to the player, with or without the chat line. |
 
 **Drinking**
 
 | Setting | Default | What it does |
 | --- | --- | --- |
 | Say when you drink | Off | "Drinking" in party chat when you start drinking in a group. In a raid it goes to your own group. Best effort: Lightbound spots the drink by its buff's name ("Drink", "Food & Drink", "Refreshment"), so a drink with another name is missed. |
-| Only in dungeons and raids | On | Stay quiet when you drink in a group out in the world. |
+| Only in dungeons and raids | On | Stay quiet when you drink in a group out in the world. Needs **Say when you drink**. |
 
 ## Good to know
 

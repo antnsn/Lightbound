@@ -136,7 +136,11 @@ local function UpdateProcs()
 	for i, icon in ipairs(procIcons) do
 		local spell = list[i]
 		if spell then
-			icon.label:SetText(spell == "Hammer of Wrath" and "HAMMER" or "EXORCISM")
+			local label = spell == "Hammer of Wrath" and "HAMMER" or "EXORCISM"
+			if icon.labelText ~= label then -- one line, kept to the icon's width
+				icon.labelText = label
+				LibStub("LibBound-1.0").FitLabel(icon.label, icon:GetWidth(), label, label == "EXORCISM" and "EXORC" or nil)
+			end
 			icon:Show()
 			local art = PAINTED[spell] and db.procArt ~= false and icon.paint
 			if art then

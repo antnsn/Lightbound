@@ -116,7 +116,11 @@ local function UpdateNow(entering)
 	f:SetScript("OnUpdate", nil)
 	if ns.unlocked then
 		f:SetAlpha(1); f:Show()
-		if not seal then bar:SetMinMaxValues(0, 1); bar:SetValue(1); timeText:SetText("30"); nameText:SetText("Seal") end
+		if not seal then
+			bar:SetMinMaxValues(0, 1); bar:SetValue(1); timeText:SetText("30"); timeText:SetTextColor(1, 1, 1)
+			icon:SetTexture(SpellIcon("Seal of Righteousness")); icon:SetDesaturated(false)
+			nameText:SetText("Seal")
+		end
 		return
 	end
 	if not db.seal then f:Hide() return end
@@ -167,7 +171,10 @@ function M:Init()
 	icon:SetPoint("BOTTOM", f, "TOP", 0, 6)
 	icon:SetTexCoord(0.07, 0.93, 0.07, 0.93)
 
-	nameText = f:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
+	-- the seal's name above its icon: the skin's text colour with an outline, readable on any scenery
+	nameText = f:CreateFontString(nil, "OVERLAY")
+	ns.UI.SetFont(nameText, "narrow", 12, "OUTLINE")
+	nameText:SetTextColor(unpack(ns.UI.C.text))
 	nameText:SetPoint("BOTTOM", icon, "TOP", 0, 3)
 
 	timeText = f:CreateFontString(nil, "OVERLAY", "GameFontHighlightLarge")

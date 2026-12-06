@@ -475,18 +475,20 @@ end
 -- Options ---------------------------------------------------------------------------
 ns.optionPages[#ns.optionPages + 1] = function(UI)
 	local p = UI.NewPage("Twist", "Unsealed Wrath: stored seal copies and when to swap, on a swing bar. Shown in combat when you have the talent.")
-	local CW = UI.CONTENT_W
+	local CW, IND = UI.CONTENT_W, 22
+	local function On() return ns.db.twist end
 	p:Add(select(2, UI.DBToggle(p, 0, p.y, CW, "twist", "Show the twist bar *",
-		"Three pips for the copies your swings store, and TWIST above the bar each time you change seals.")) + 14)
+		"Three pips for the copies your swings store, drawn by the game from your Echo buff: always right. "
+		.. "TWIST above the bar each time you change seals. * Best effort: Forever hides the combat log and "
+		.. "your buffs in combat, so TWIST is counted from your swings (not a miss, dodge or parry) and can be one off.")) + 2)
+	local row, h = UI.DBToggle(p, IND, p.y, CW - IND, "twistCDs", "Judgement and Holy Strike icons")
+	row:SetDepends(On)
+	p:Add(h + 2)
+	row, h = UI.DBToggle(p, IND, p.y, CW - IND, "twistSound", "Sound when it's time to twist")
+	row:SetDepends(On)
+	p:Add(h + 12)
 	p:Add(select(2, UI.Cycle(p, p.y, "Build with", SEALS,
 		function() return ns.db.twistBuild end, function(v) ns.db.twistBuild = v end)) + 4)
 	p:Add(select(2, UI.Cycle(p, p.y, "Swap to", SEALS,
-		function() return ns.db.twistBurst end, function(v) ns.db.twistBurst = v end)) + 8)
-	p:Add(select(2, UI.DBToggle(p, 0, p.y, CW, "twistCDs", "Judgement and Holy Strike icons")) + 6)
-	p:Add(select(2, UI.DBToggle(p, 0, p.y, CW, "twistSound", "Sound when it's time to twist")) + 6)
-	local n = UI.Font(p, 12, UI.C.dim)
-	n:SetPoint("TOPLEFT", 0, p.y - 4); n:SetPoint("RIGHT", p, "RIGHT")
-	n:SetText("* Best effort. Forever hides the combat log and your buffs from addons in combat, so TWIST is "
-		.. "counted from your swings (leaving out a miss, dodge or parry on your target) and can be one off. "
-		.. "The pips are drawn by the game from your Echo buff and are always right: trust them.")
+		function() return ns.db.twistBurst end, function(v) ns.db.twistBurst = v end)))
 end

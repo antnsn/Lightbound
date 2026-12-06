@@ -42,8 +42,8 @@ In `/lb`, page **Buff key**:
 | --- | --- | --- |
 | Buff the group with one key | On | Turns the key on or off. |
 | Key | Not set | The key itself. **Clear** removes it. |
-| Show what the next press will cast | On | The small bar with the next spell and target. |
-| Cast Righteous Fury first if it's missing | On | Righteous Fury comes before everything else (only when the Righteous Fury warning would show). |
+| Show what the next press will cast | On | The small bar with the next spell and target. Needs the key turned on. |
+| Cast Righteous Fury first if it's missing | On | Righteous Fury comes before everything else (only when the Righteous Fury warning would show). Needs the key turned on. |
 | Greater Blessings in raid | On | Uses Greater Blessings in raids. Needs the spell and Symbol of Kings in your bags. |
 | Rebuff with time left | 1 min | A blessing with less time than this counts as missing. 0 to 4 minutes. |
 

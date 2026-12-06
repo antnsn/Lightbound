@@ -28,8 +28,10 @@ local SHARED = { ds = "dp", dp = "ds" } -- Divine Shield and Divine Protection s
 local FORBEARANCE = { name = "Forbearance", id = 25771, icon = 135942, cd = 60 }
 local FORB_SLOT = #SPELLS + 1
 
-local NAME_W, ICON, GAP, ROW_H, PAD = 84, 22, 3, 24, 6
-local ROW_W = 8 + PAD + NAME_W + 4 + FORB_SLOT * (ICON + GAP) - GAP + PAD + 4
+-- small-panel layout shared with Cleanse, Requests and the overview: title at (8, -6), rows from
+-- TITLE_H down, 6 px from the edges, the first text 8 px from the left like the title
+local NAME_W, ICON, GAP, ROW_H, PAD, TITLE_H, ROW_X = 84, 22, 3, 24, 2, 24, 6
+local ROW_W = ROW_X * 2 + PAD + NAME_W + 4 + FORB_SLOT * (ICON + GAP) - GAP + PAD + 2
 
 ns.cds = {}          -- name -> { bop = { readyAt, dur }, ... } for every paladin incl. you
 local baseDur = {}   -- key -> cooldown length seen the last time it was readable
@@ -243,8 +245,8 @@ end
 
 local function MakeRow(i)
 	local r = CreateFrame("Frame", nil, frame)
-	r:SetSize(ROW_W - 8, ROW_H)
-	r:SetPoint("TOPLEFT", 4, -20 - (i - 1) * ROW_H)
+	r:SetSize(ROW_W - ROW_X * 2, ROW_H)
+	r:SetPoint("TOPLEFT", ROW_X, -TITLE_H - (i - 1) * ROW_H)
 	r.bg = r:CreateTexture(nil, "BACKGROUND"); r.bg:SetAllPoints()
 	r.bg:SetColorTexture(1, 1, 1, i % 2 == 0 and 0.04 or 0)
 	r.name = r:CreateFontString(nil, "OVERLAY")
@@ -286,7 +288,7 @@ local function Draw(names, data, myForb)
 		r:Show()
 	end
 	for i = #names + 1, #rows do rows[i]:Hide() end
-	frame:SetHeight(22 + math.max(#names, 1) * ROW_H + 4)
+	frame:SetHeight(TITLE_H + math.max(#names, 1) * ROW_H + ROW_X)
 end
 
 local function Rescan()
@@ -338,8 +340,7 @@ function M:Init()
 	frame:SetFrameStrata("LOW")
 	frame:Hide()
 	ns.UI.Box(frame, 0.85)
-	title = ns.UI.FrameTitle(frame)
-	title:SetPoint("TOPLEFT", 6, -4)
+	title = ns.UI.FrameTitle(frame, true)
 	title:SetText("Paladin cooldowns")
 	ns.MakeMovable(frame, "cdPoint")
 	ns.ApplyPoint(frame, "cdPoint")
@@ -392,14 +393,19 @@ end
 -- Options page --------------------------------------------------------------------------
 -- a section on the Raid page (Judgements.lua)
 function ns.CooldownsSection(p, UI)
-	local W = UI.CONTENT_W
-	local HALF = math.floor(W / 2)
+	local W, IND = UI.CONTENT_W, 22
+	local function On() return ns.db.cdEnabled end
 	p:Add(UI.Section(p, p.y, "Cooldowns") + 2)
 	p:Add(select(2, UI.DBToggle(p, 0, p.y, W, "cdEnabled", "Show the cooldowns frame",
-		"Blessing of Protection, Freedom and Sacrifice, Divine Shield and Divine Protection, one row per paladin.")) + 4)
-	UI.DBToggle(p, 0, p.y, HALF, "cdOnlyRaid", "Only in raids")
-	p:Add(select(2, UI.DBToggle(p, HALF, p.y, W - HALF, "cdShowSelf", "Include my own row")) + 6)
-	p:Add(UI.Note(p, p.y, "Bright = ready, dim with seconds = on cooldown. Your own row also shows Forbearance. Paladins without Lightbound show as \"no sync\". In combat the client hides cooldown times, so your own row keeps the last known values. Unlock frames to move it."))
+		"Blessing of Protection, Freedom and Sacrifice, Divine Shield and Divine Protection, one row per paladin: "
+		.. "dim with seconds while on cooldown. Paladins without Lightbound show \"no sync\".")) + 2)
+	local row, h = UI.DBToggle(p, IND, p.y, W - IND, "cdOnlyRaid", "Only in raids")
+	row:SetDepends(On)
+	p:Add(h + 2)
+	row, h = UI.DBToggle(p, IND, p.y, W - IND, "cdShowSelf", "Include my own row",
+		"With Forbearance. In combat the client hides cooldown times: your row keeps the last known ones.")
+	row:SetDepends(On)
+	p:Add(h)
 	p.raidBottom = p.y
 
 end
