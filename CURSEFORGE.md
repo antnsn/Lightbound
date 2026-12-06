@@ -10,6 +10,9 @@ Lightbound buffs your party and raid with a single key, sorts out who blesses wh
 
 **Full guide with screenshots:** https://antnsn.github.io/Lightbound/
 
+## What's new in 5.4.4
+- **Right-click a card to dismiss it**: it stays away until the problem is fixed, through fights and rides.
+
 ## What's new in 5.4.3
 - **Blessings last an hour on Forever**: the time Lightbound remembers after a cast now matches (it assumed 5 and 15 minutes).
 - Option descriptions no longer run into the switch below.
@@ -135,6 +138,10 @@ Log in once with PallyPower still enabled. Lightbound copies your assignments an
 
 ## Changelog
 <!-- changelog:start -->
+### 5.4.4
+
+- **Right-click a card to dismiss it** until it is fixed: it stays away through a fight or a ride, and comes back the next time it is needed. A right-click never casts. From LibBound 62.
+
 ### 5.4.3
 
 - **Blessings last an hour on Forever** (normal and Greater): the time left Lightbound remembers after a cast was still 5 and 15 minutes.
