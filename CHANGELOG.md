@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- The minimap button no longer takes the place of EllesmereUI's minimap button collector. From LibBound 65.
 - **Options: grouped sidebar, segmented choices and dropdowns, dependent settings grey out.** The pages sit in three groups (You, Group, General). A choice with a few short values shows them all side by side; a longer list opens as a dropdown. A setting that only matters while another is on sits indented under it and greys out while that one is off. Long notes under the settings moved into their descriptions. The header now reads "Paladin helper". From LibBound 63.
 - Renamed to fit: **Warning sound** and **Also outside instances** (Righteous Fury), **Also when another is up** (aura), **Also party, raid and say** (requests), **Whisper the target** (Redemption), and the Trackers page lists each icon by name with its sound under it.
 - **Cards that need a click stand out; timers are quieter.** From LibBound 63.
