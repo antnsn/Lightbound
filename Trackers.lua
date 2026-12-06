@@ -74,10 +74,16 @@ local function ReadCooldown(spell)
 end
 
 -- Icons ---------------------------------------------------------------------------
+-- one line under the icon, kept to its width: the short form when the full word doesn't fit
+local SHORT = { RECKONING = "RECKON", CONSECRATE = "CONSEC" }
 local function Set(b, tex, count, label)
 	b.tex:SetTexture(tex)
 	b.count:SetText(count or "")
-	b.label:SetText(label or "")
+	label = label or ""
+	if b.labelText ~= label then
+		b.labelText = label
+		LibStub("LibBound-1.0").FitLabel(b.label, b:GetWidth(), label, SHORT[label])
+	end
 end
 
 local function ClearCD(b)
@@ -358,19 +364,25 @@ end
 -- Options -------------------------------------------------------------------------
 ns.optionPages[#ns.optionPages + 1] = function(UI)
 	local p = UI.NewPage("Trackers", "A row of small combat helpers. Unlock frames to move it.")
-	local W = UI.CONTENT_W
-	local half = math.floor(W / 2)
+	local W, IND = UI.CONTENT_W, 22
 	p:Add(select(2, UI.DBToggle(p, 0, p.y, W, "trEnabled", "Show the trackers",
 		"Icons that don't apply are left out and the rest close up.")) + 8)
-	local function Row(title, key, label, soundKey, soundLabel)
-		p:Add(UI.Section(p, p.y, title) + 4)
-		local _, h = UI.DBToggle(p, 0, p.y, soundKey and half - 10 or W, key, label)
-		if soundKey then UI.DBToggle(p, half, p.y, half, soundKey, soundLabel) end
-		p:Add(h + 8)
+	p:Add(UI.Section(p, p.y, "Icons") + 2)
+	-- each icon greys out with the row; its sound sits under it, greyed out with the icon
+	local function Row(key, label, soundKey, soundLabel)
+		local row, h = UI.DBToggle(p, 0, p.y, W, key, label)
+		row:SetDepends(function() return ns.db.trEnabled end)
+		p:Add(h + 2)
+		if soundKey then
+			row, h = UI.DBToggle(p, IND, p.y, W - IND, soundKey, soundLabel)
+			row:SetDepends(function() return ns.db.trEnabled and ns.db[key] end)
+			p:Add(h + 2)
+		end
+		p:Add(6)
 	end
-	Row("Reckoning", "trReckoning", "Stack count", "trReckoningSound", "Sound at 4 stacks")
-	Row("Consecration", "trConsecration", "8 second countdown from your cast")
-	Row("Holy Shock", "trHolyShock", "Cooldown", "trHolyShockSound", "Sound when ready in combat")
-	Row("Low mana", "trMana", "Judgement of Wisdom reminder", "trManaSound", "Sound once per fight")
+	Row("trReckoning", "Reckoning: stack count", "trReckoningSound", "Sound at 4 stacks")
+	Row("trConsecration", "Consecration: 8 second countdown from your cast")
+	Row("trHolyShock", "Holy Shock: cooldown", "trHolyShockSound", "Sound when ready in combat")
+	Row("trMana", "Low mana: Judgement of Wisdom reminder", "trManaSound", "Sound once per fight")
 	p:Add(select(2, UI.Slider(p, p.y, "Remind below", "trManaPct", 10, 60, 5, " % mana")))
 end

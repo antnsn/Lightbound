@@ -27,7 +27,7 @@ Small reminders for everything a paladin forgets mid-dungeon: a missing Righteou
 
 ### Seal timer
 
-- A vertical bar that empties while your seal runs out, coloured by the seal, with the seal's icon on top and the seconds below. The seconds turn red in the last 5.
+- A vertical bar that empties while your seal runs out, coloured by the seal, with the seal's icon and name on top and the seconds below. The seconds turn red in the last 5.
 - In combat with no seal up, an empty bar says **NO SEAL**.
 - Only a seal you cast starts the timer again. A Seal of Command proc doesn't.
 
@@ -48,6 +48,8 @@ Small reminders for everything a paladin forgets mid-dungeon: a missing Righteou
 ### Trackers row
 
 One row of small icons, each with its own switch. Icons that don't apply right now are left out and the rest close up.
+
+The label under an icon is shortened when it doesn't fit (**RECKON**, **CONSEC**).
 
 - **RECKONING**: your Reckoning stacks. The number turns gold at 4.
 - **CONSECRATE**: an 8 second countdown from your Consecration cast. Dim while Consecration is still on cooldown.
@@ -82,33 +84,33 @@ Right-click a card to make it go away until the problem is fixed. It stays away 
 
 ![The Self buffs page in the options]({{ '/screenshots/options-self-buffs.png' | relative_url }})
 
-Three sections: Righteous Fury, Aura and Seal timer.
+Three sections: Righteous Fury, Aura and Seal timer. A setting that only matters while another is on sits indented under it and greys out while that one is off.
 
 **Righteous Fury**
 
 | Setting | Default | What it does |
 | --- | --- | --- |
-| Warn when it's missing | On | The warning itself. |
-| Also in party outside instances | On | Also in the open world. Not while resting in a city or inn. |
+| Warn when it's missing | On | The warning itself, in a group. The three below need it. |
+| Warning sound | On | |
 | Also in raids | On | |
-| Play a warning sound | On | |
+| Also outside instances | On | Also in the open world. Not while resting in a city or inn. |
 
 **Aura**
 
 | Setting | Default | What it does |
 | --- | --- | --- |
 | Warn when no aura is up | On | |
-| Also when it's not the assigned one | Off | Also warns when another aura than the wanted one is up. |
-| Only when in a group | Off | |
 | Cast it with the buff key | On | The [buff key](buff-key.html) casts the aura before blessings. |
-| My aura | Devotion | The aura you want. The text next to it shows which one is used right now. |
+| Only when in a group | Off | For the warning and the buff key. |
+| Also when another is up | Off | Also when another aura than the wanted one is up. For the warning and the buff key. |
+| My aura | Devotion | The aura you want. The line under it shows which one is used right now; in a raid with assignments, the aura the Blessings window gives you wins. |
 
 **Seal timer**
 
 | Setting | Default | What it does |
 | --- | --- | --- |
 | Show the seal timer | On | |
-| Empty bar in combat | On | The **NO SEAL** reminder. |
+| Empty bar in combat | On | The **NO SEAL** reminder. Needs the seal timer. |
 | Bar height | 220 px | 60 to 600 px. |
 | Bar width | 22 px | 10 to 60 px. |
 
@@ -118,17 +120,17 @@ Three sections: Righteous Fury, Aura and Seal timer.
 
 | Setting | Default | What it does |
 | --- | --- | --- |
-| Hammer of Wrath and Exorcism alert | On | Only when the spell is off cooldown. |
+| Hammer of Wrath and Exorcism alert | On | Only when the spell is off cooldown. The two below need it. |
 | Play a sound when it shows | On | |
 | Painted Exorcism | On | The painted skull in holy fire instead of the game's icon. |
 | Show your Judgement on the target | On | Icon with seconds left. |
-| Remind me when it's missing | On | The dim **Judge** icon in combat. |
+| Remind me when it's missing | On | The dim **Judge** icon in combat. Needs the Judgement icon. |
 
 ### My buffs page
 
 | Setting | Default | What it does |
 | --- | --- | --- |
-| Show my blessings | On | |
+| Show my blessings | On | Every setting below needs it. |
 | Track: Might, Wisdom, Kings, Salvation, Light, Sanctuary | Might and Kings on | Which blessings get an icon. |
 | Only show missing or nearly expired blessings | Off | |
 | Only when in a group | Off | |
@@ -141,14 +143,14 @@ Three sections: Righteous Fury, Aura and Seal timer.
 
 | Setting | Default | What it does |
 | --- | --- | --- |
-| Show the trackers | On | The whole row. |
-| Reckoning: Stack count | On | |
-| Reckoning: Sound at 4 stacks | Off | |
+| Show the trackers | On | The whole row. Every icon below needs it. |
+| Reckoning: stack count | On | |
+| Sound at 4 stacks | Off | Under Reckoning; needs it. |
 | Consecration: 8 second countdown from your cast | On | |
-| Holy Shock: Cooldown | On | |
-| Holy Shock: Sound when ready in combat | Off | |
+| Holy Shock: cooldown | On | |
+| Sound when ready in combat | Off | Under Holy Shock; needs it. |
 | Low mana: Judgement of Wisdom reminder | On | |
-| Low mana: Sound once per fight | On | |
+| Sound once per fight | On | Under Low mana; needs it. |
 | Remind below | 30 % mana | 10 to 60 %. |
 
 ![The Trackers page in the options]({{ '/screenshots/options-trackers.png' | relative_url }})

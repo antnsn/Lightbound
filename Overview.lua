@@ -7,7 +7,9 @@ if not ns.isPaladin then return end -- not a paladin: load nothing (see Core.lua
 local M = {}
 ns.modules[#ns.modules + 1] = M
 
-local ROW_W, ROW_H = 230, 24
+-- small-panel layout (Cooldowns, Requests, Cleanse): title at (8, -6), rows from TITLE_H down,
+-- ROW_X from the edges; the icon (2 px into the row) lines up with the title
+local ROW_W, ROW_H, TITLE_H, ROW_X = 230, 24, 24, 6
 local frame, title, rows = nil, nil, {}
 local pending -- { spell, key, class, guid, greater } of the last click
 local isSecret = ns.IsSecret -- see Core.lua
@@ -142,7 +144,7 @@ local function Draw(list)
 		end
 	end
 	if not combat then
-		frame:SetHeight(22 + math.max(#list, 1) * (ROW_H + 2))
+		frame:SetHeight(TITLE_H + math.max(#list, 1) * (ROW_H + 2) - 2 + ROW_X)
 	end
 end
 
@@ -174,15 +176,14 @@ function M:Init()
 	frame:SetFrameStrata("LOW")
 	frame:Hide()
 	ns.UI.Box(frame, 0.85)
-	title = ns.UI.FrameTitle(frame)
-	title:SetPoint("TOPLEFT", 6, -4)
+	title = ns.UI.FrameTitle(frame, true)
 	ns.MakeMovable(frame, "ovPoint")
 	ns.ApplyPoint(frame, "ovPoint")
 
 	for i = 1, 9 do
 		local row = CreateFrame("Button", "LightboundOverviewRow" .. i, frame, "SecureActionButtonTemplate")
-		row:SetSize(ROW_W - 8, ROW_H)
-		row:SetPoint("TOPLEFT", 4, -20 - (i - 1) * (ROW_H + 2))
+		row:SetSize(ROW_W - ROW_X * 2, ROW_H)
+		row:SetPoint("TOPLEFT", ROW_X, -TITLE_H - (i - 1) * (ROW_H + 2))
 		row:RegisterForClicks(GetCVarBool and GetCVarBool("ActionButtonUseKeyDown") and "AnyDown" or "AnyUp")
 		row:SetAttribute("checkselfcast", false)
 		row:SetAttribute("checkfocuscast", false)

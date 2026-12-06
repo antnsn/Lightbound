@@ -74,7 +74,7 @@ In `/lb`, page **Reagents**:
 
 | Setting | Default | What it does |
 | --- | --- | --- |
-| Buy reagents at vendors automatically | On | |
+| Buy reagents at vendors automatically | On | Symbol of Kings once you know a Greater Blessing, Symbol of Divinity once you know Divine Intervention. |
 | Keep Symbol of Kings | 100 | How many to carry, 0 to 200. 0 turns buying it off. |
 | Keep Symbol of Divinity | 5 | How many to carry, 0 to 20. 0 turns buying it off. |
 | Warn below (Symbol of Kings) | 20 | Chat warning below this many, 0 to 100. 0 turns the warning off. |

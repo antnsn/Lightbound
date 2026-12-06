@@ -32,7 +32,7 @@ One window decides which blessing every paladin gives every class, so paladins i
 
 ### The Players tab
 
-The **Classes** and **Players** buttons at the top switch between the class grid and one line per player in your group. The window remembers which one you used last.
+The **Classes** and **Players** tabs at the top switch between the class grid and one line per player in your group. The window remembers which one you used last. Not in a group, the window shows your own row and says **Not in a group**: the others show up when you group.
 
 - Each line shows the player, their class, the blessing **you** give them, and a **Tank** box.
 - **Grey** means the player gets your class blessing (or the tank line, for a tank). **Gold** means a blessing for that player only.

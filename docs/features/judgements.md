@@ -40,8 +40,8 @@ In `/lb`, page **Raid**, section **Judgements**:
 | Setting | Default | What it does |
 | --- | --- | --- |
 | Track the raid's Judgements on my target | On | The row of icons in combat. |
-| Sound when mine is missing | On | At most every 10 seconds. |
-| Only show my own | Off | Hide the other paladins' icons. |
+| Sound when mine is missing | On | At most every 10 seconds. Needs the tracking. |
+| Only show my own | Off | Hide the other paladins' icons. Needs the tracking. |
 | My Judgement | None | Your own assignment. The same as your cell in the Blessings window. |
 
 ## Good to know

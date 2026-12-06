@@ -61,8 +61,8 @@ Page **Twist** in `/lb`.
 | Show the twist bar | On | |
 | Build with | Seal of Command | The seal you stack. |
 | Swap to | Seal of Righteousness | The seal whose swing uses the stored copies. |
-| Judgement and Holy Strike icons | On | |
-| Sound when it's time to twist | Off | Once each time TWIST shows. |
+| Judgement and Holy Strike icons | On | Needs the twist bar. |
+| Sound when it's time to twist | Off | Once each time TWIST shows. Needs the twist bar. |
 
 ## Good to know
 

@@ -22,7 +22,7 @@ Lightbound comes in three looks. They all work the same way, only the frames loo
 ![Skin options page]({{ '/screenshots/options-skin.png' | relative_url }})
 
 1. Type `/lb` and open the **Skin** page.
-2. Click the **Skin** button to step through the skins (right-click goes back).
+2. Click **Lightbound**, **Blizzard** or **Flat** beside **Skin**.
 3. Click **Reload now**, or type `/reload` later. The new skin shows after the reload.
 
 The skin is saved with your other Lightbound settings.
@@ -30,6 +30,8 @@ The skin is saved with your other Lightbound settings.
 ## What changes, and what doesn't
 
 A skin changes the frames: colours, borders, fonts, buttons and check boxes in the options window, the reminder cards and the icons.
+
+In every skin, a card that wants a click (a missing aura, Righteous Fury, a buff that has run out) stands out with a bright edge and title; a card that only counts down (Well-Rested, Well Fed, Camp Benefits) is dimmer and a little see-through.
 
 Colours that tell you something stay the same in every skin:
 - red for anything missing or about to run out,

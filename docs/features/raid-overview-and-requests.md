@@ -63,16 +63,16 @@ In `/lb`, page **Requests & overview**, section **Raid overview**:
 | Setting | Default | What it does |
 | --- | --- | --- |
 | Show the overview | On | The frame itself. |
-| Only in raids | On | Off: also in a party. |
+| Only in raids | On | Off: also in a party. Needs the overview. |
 
 In `/lb`, page **Requests & overview**, section **Requests**:
 
 
 | Setting | Default | What it does |
 | --- | --- | --- |
-| Show blessing requests | On | Turns requests on or off. |
-| Also read party, raid and say | Off | Off: whispers only. |
+| Show blessing requests | On | Turns requests on or off. The three below need it. |
 | Only from people in your group | On | Off: whispers from anyone count. Clicking then targets them by name first. |
+| Also party, raid and say | Off | Off: whispers only. |
 | Sound on a new request | On | |
 | Requests disappear after | 60 s | 15 to 180 seconds. |
 | Rows | 4 | 1 to 8. When the frame is full, the oldest request makes room. |

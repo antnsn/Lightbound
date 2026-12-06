@@ -28,7 +28,7 @@ Start the game (or type `/reload` if it was already running) and log in on your 
 
 Type `/lb` in chat, or click the Lightbound button on your minimap.
 
-The options window has one page per feature on the left. Almost everything is on by default, so you mostly turn off what you don't want.
+The options window has one page per feature on the left, in three groups: **You** (your own buffs and fighting), **Group** (buffing and helping others) and **General**. Almost everything is on by default, so you mostly turn off what you don't want.
 
 ## 3. Pick your buff key
 

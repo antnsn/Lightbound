@@ -7,7 +7,9 @@ if not ns.isPaladin then return end -- not a paladin: load nothing (see Core.lua
 local M = {}
 ns.modules[#ns.modules + 1] = M
 
-local ROW_W, ROW_H, MAX_ROWS = 230, 24, 8
+-- small-panel layout (Cooldowns, the overview, Cleanse): title at (8, -6), rows from TITLE_H down,
+-- ROW_X from the edges; the icon (2 px into the row) lines up with the title
+local ROW_W, ROW_H, MAX_ROWS, TITLE_H, ROW_X = 230, 24, 8, 24, 6
 local frame, title, rows = nil, nil, {}
 local requests = {} -- oldest first: { name, unit, guid, class, key, spell, known, at, base }
 local pending, pendingAt -- request of the last click, until the cast lands (or fails, or 3 s pass)
@@ -216,7 +218,7 @@ local function Configure(row)
 	end
 end
 
-local function Height(n) return 22 + math.max(n, 1) * (ROW_H + 2) end
+local function Height(n) return TITLE_H + math.max(n, 1) * (ROW_H + 2) - 2 + ROW_X end
 
 local function Draw()
 	local combat, now = InCombatLockdown(), GetTime()
@@ -273,16 +275,15 @@ function M:Init()
 	frame:SetFrameStrata("LOW")
 	frame:Hide()
 	ns.UI.Box(frame, 0.85)
-	title = ns.UI.FrameTitle(frame)
-	title:SetPoint("TOPLEFT", 6, -4)
+	title = ns.UI.FrameTitle(frame, true)
 	title:SetText("Blessing requests")
 	ns.MakeMovable(frame, "rqPoint")
 	ns.ApplyPoint(frame, "rqPoint")
 
 	for i = 1, MAX_ROWS do
 		local row = CreateFrame("Button", "LightboundRequestRow" .. i, frame, "SecureActionButtonTemplate")
-		row:SetSize(ROW_W - 8, ROW_H)
-		row:SetPoint("TOPLEFT", 4, -20 - (i - 1) * (ROW_H + 2))
+		row:SetSize(ROW_W - ROW_X * 2, ROW_H)
+		row:SetPoint("TOPLEFT", ROW_X, -TITLE_H - (i - 1) * (ROW_H + 2))
 		row:RegisterForClicks(GetCVarBool and GetCVarBool("ActionButtonUseKeyDown") and "AnyDown" or "AnyUp")
 		row:SetAttribute("checkselfcast", false)
 		row:SetAttribute("checkfocuscast", false)
@@ -370,15 +371,20 @@ end
 ns.optionPages = ns.optionPages or {}
 ns.optionPages[#ns.optionPages + 1] = function(UI)
 	local p = UI.NewPage("Requests & overview", "Who asked for a blessing in chat, and who in the group misses one.")
-	local W = UI.CONTENT_W
+	local W, IND = UI.CONTENT_W, 22
 	local HALF = math.floor(W / 2)
+	local function On() return ns.db.rqEnabled end
 	p:Add(UI.Section(p, p.y, "Requests") + 2)
 	p:Add(select(2, UI.DBToggle(p, 0, p.y, W, "rqEnabled", "Show blessing requests",
-		"Whispers like \"kings pls\", \"bom\" or just \"buff\" become rows; click one to bless them.")) + 4)
-	p:Add(select(2, UI.DBToggle(p, 0, p.y, W, "rqGroupOnly", "Only from people in your group",
-		"Off: whispers from anyone count; clicking targets them by name first.")) + 4)
-	UI.DBToggle(p, 0, p.y, HALF, "rqChat", "Also read party, raid and say")
-	p:Add(select(2, UI.DBToggle(p, HALF, p.y, W - HALF, "rqSound", "Sound on a new request")) + 6)
+		"Whispers like \"kings pls\", \"bom\" or just \"buff\" become rows; click one to bless them.")) + 2)
+	local row, h = UI.DBToggle(p, IND, p.y, W - IND, "rqGroupOnly", "Only from people in your group",
+		"Off: whispers from anyone count; clicking targets them by name first.")
+	row:SetDepends(On)
+	p:Add(h + 2)
+	UI.DBToggle(p, IND, p.y, HALF - IND, "rqChat", "Also party, raid and say"):SetDepends(On)
+	row, h = UI.DBToggle(p, HALF, p.y, W - HALF, "rqSound", "Sound on a new request")
+	row:SetDepends(On)
+	p:Add(h + 6)
 	p:Add(select(2, UI.Slider(p, p.y, "Requests disappear after", "rqTTL", 15, 180, 5, " s")) + 4)
 	p:Add(select(2, UI.Slider(p, p.y, "Rows", "rqRows", 1, MAX_ROWS, 1, "")) + 10)
 	ns.OverviewSection(p)
