@@ -10,6 +10,12 @@ Lightbound buffs your party and raid with a single key, sorts out who blesses wh
 
 **Full guide with screenshots:** https://antnsn.github.io/Lightbound/
 
+## What's new in 5.5.0
+- **A calmer options window**: pages grouped under You, Group and General; choices side by side or in a dropdown; settings that depend on another grey out while it is off.
+- **Cards that need a click stand out**; timers stay quiet until they run out.
+- **Blessings window tabs** (Classes, Players) and a clear note when you're not in a group.
+- The minimap button no longer takes EllesmereUI's button collector's place.
+
 ## What's new in 5.4.4
 - **Right-click a card to dismiss it**: it stays away until the problem is fixed, through fights and rides.
 
@@ -138,6 +144,17 @@ Log in once with PallyPower still enabled. Lightbound copies your assignments an
 
 ## Changelog
 <!-- changelog:start -->
+### 5.5.0
+
+- The minimap button no longer takes the place of EllesmereUI's minimap button collector. From LibBound 65.
+- **Options: grouped sidebar, segmented choices and dropdowns, dependent settings grey out.** The pages sit in three groups (You, Group, General). A choice with a few short values shows them all side by side; a longer list opens as a dropdown. A setting that only matters while another is on sits indented under it and greys out while that one is off. Long notes under the settings moved into their descriptions. The header now reads "Paladin helper". From LibBound 63.
+- Renamed to fit: **Warning sound** and **Also outside instances** (Righteous Fury), **Also when another is up** (aura), **Also party, raid and say** (requests), **Whisper the target** (Redemption), and the Trackers page lists each icon by name with its sound under it.
+- **Cards that need a click stand out; timers are quieter.** From LibBound 63.
+- **Blessings window: tabs and an empty state.** Classes and Players are tabs instead of buttons. Not in a group, the window shows your own row and a **Not in a group** note under it instead of a line at the bottom.
+- Icon labels no longer run into each other: under a narrow icon, a long one is shortened (**RECKON**, **CONSEC**, **EXORC**).
+- The seal timer's name above the bar is readable on any background (the skin's text colour, outlined); unlocked, the bar shows a seal icon to place it by.
+- Paladin cooldowns, Blessing requests, Blessings overview and Divine Intervention frames: the title and the rows line up with the Cleanse frame (same spot, same margins).
+
 ### 5.4.4
 
 - **Right-click a card to dismiss it** until it is fixed: it stays away through a fight or a ride, and comes back the next time it is needed. A right-click never casts. From LibBound 62.

@@ -35,7 +35,7 @@ Hover over a card or button and the tooltip explains what it does and why. Turn 
 | Shift-click or middle-click | Unlocks the frames (and locks them again). |
 | Drag | Moves the button around the minimap. |
 
-Where the game has an addon menu (the puzzle-piece button), Lightbound is listed there too, with the same clicks. The game's **Settings > AddOns** list also has a Lightbound entry with an **Open options** button.
+Where the game has an addon menu (the puzzle-piece button), Lightbound is listed there too, with the same clicks. The button joins the minimap only after you log in, so EllesmereUI's button collector keeps its place even when this is the only other addon with a button. The game's **Settings > AddOns** list also has a Lightbound entry with an **Open options** button.
 
 ### Carrot on a Stick
 
@@ -47,7 +47,7 @@ Turn it on and pick a trinket slot, and Lightbound puts Carrot on a Stick on whe
 - Drag a frame to move it. Frames snap to a grid around the centre of your screen. Hold **Shift** while dragging to place a frame freely.
 - Scroll the **mouse wheel** over a frame to make it bigger or smaller (50% to 250%).
 - While unlocked, a small bar at the top of the screen sets the grid size (**-** and **+**, or the mouse wheel; hold Shift for 1 pixel steps), turns **Snap** on or off, and has a **Lock** button.
-- **Reset positions** puts every frame back in its default place and size.
+- **Reset positions** puts every frame back in its default place and size. It asks for a second click first, so a stray click changes nothing.
 
 ## How to use it
 
