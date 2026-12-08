@@ -1,5 +1,9 @@
 # Lightbound changelog
 
+## Unreleased
+
+- **No reminders while you're dead.** Cards stay hidden while you're dead or running back as a spirit, and come back once you're alive. From LibBound 67.
+
 ## 5.5.0
 
 - The minimap button no longer takes the place of EllesmereUI's minimap button collector. From LibBound 65.
