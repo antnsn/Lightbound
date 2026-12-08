@@ -48,6 +48,7 @@ Turn it on and pick a trinket slot, and Lightbound puts Carrot on a Stick on whe
 - Scroll the **mouse wheel** over a frame to make it bigger or smaller (50% to 250%).
 - While unlocked, a small bar at the top of the screen sets the grid size (**-** and **+**, or the mouse wheel; hold Shift for 1 pixel steps), turns **Snap** on or off, and has a **Lock** button.
 - **Reset positions** puts every frame back in its default place and size. It asks for a second click first, so a stray click changes nothing.
+- While you're dead or a ghost, every card stays hidden; they come back once you're alive.
 
 ## How to use it
 
