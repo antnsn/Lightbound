@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **A click removes the debuff from the player you click.** It used to land on you. From LibBound 74.
+- **Players out of range are clearer.** Their cell is nearly gone, and out of combat a click on it does nothing (in combat the game doesn't let addons change that). From LibBound 74.
 - **Grid rows line up.** The rows no longer step down like a staircase. From LibBound 73.
 - **Grid ordered like Decursive.** In a raid your own group comes first, then the next groups; cells sit a little further apart. From LibBound 72.
 - **The grid's box grows with it.** When people join in combat, the new rows stay inside the box. From LibBound 71.

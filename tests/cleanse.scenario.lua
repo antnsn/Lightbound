@@ -22,8 +22,9 @@ wb.check(row ~= nil, "the cleanse rows exist")
 
 if m == "cleanse" then
 	wb.expect("the afflicted member's row casts on them", row:GetAttribute("unit"), "party1")
-	wb.expect("with Cleanse on a left click", row:GetAttribute("spell1"), "Cleanse")
-	wb.expect("as a spell", row:GetAttribute("type1"), "spell")
+	wb.expect("with Cleanse on a left click", row:GetAttribute("lb-spell1"), "Cleanse")
+	wb.expect("as a macro", row:GetAttribute("type1"), "macro")
+	wb.expect("cast on the clicked member, not on you", row:GetAttribute("macrotext1"), "/cast [@" .. row:GetAttribute("unit") .. ",help,nodead] Cleanse")
 	wb.check(row.data ~= nil, "and the row shows the debuff")
 	wb.check(wb.shown("LightboundCleanseFrame"), "the frame is up")
 	-- the options page and all its rows fit on the page
@@ -33,7 +34,7 @@ if m == "cleanse" then
 	wb.check(page ~= nil, "the Cleanse options page is there")
 	wb.check(page and -page.cleanseBottom <= page:GetHeight(), "and fits the window: " .. tostring(page and page.cleanseBottom))
 elseif m == "purify" then
-	wb.expect("Purify is the spell", row:GetAttribute("spell1"), "Purify")
+	wb.expect("Purify is the spell", row:GetAttribute("lb-spell1"), "Purify")
 	wb.check(row.data == nil, "and a Magic debuff is not something it can remove")
 elseif m == "ignore" then
 	wb.slash("/lb ignore Venom")
