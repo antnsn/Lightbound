@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **Grid rows line up.** The rows no longer step down like a staircase. From LibBound 73.
 - **Grid ordered like Decursive.** In a raid your own group comes first, then the next groups; cells sit a little further apart. From LibBound 72.
 - **The grid's box grows with it.** When people join in combat, the new rows stay inside the box. From LibBound 71.
 - **Debuffs show in battlegrounds.** There the game hides debuffs from addons even out of combat; the frame used to see nobody and hide itself. Now the grid stays up and shows them. From LibBound 70.
