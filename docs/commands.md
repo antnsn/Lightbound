@@ -30,6 +30,7 @@ Everything in Lightbound can be set in the options window (`/lb`). These chat co
 | Command | What it does |
 | --- | --- |
 | `/lb ignore Debuff Name` | Adds a debuff to the [cleanse](features/cleanse.html) ignore list, or removes it if it's already there. Not case sensitive. |
+| `/lb cleanse` | Prints what the frame sees (spells, each cell's unit and click, every debuff in the group) and saves it for a bug report. |
 | `/lb ignore` | Lists the ignored debuffs. |
 
 ## Frames
