@@ -20,3 +20,4 @@ Lightbound does a lot of small paladin jobs for you. Each page below covers one 
 - [Quality of life](quality-of-life.html): reagent shopping, the minimap button, and moving and resizing frames.
 - [Twist bar](twist-bar.html): for Retribution with Unsealed Wrath, the stored seal copies and when to swap.
 - [Skins](skins.html): Lightbound gold, classic Blizzard or flat, to match the rest of your UI.
+- [DoT timers](dots.html): your Judgement on the target with the time left, as bars or a timeline.

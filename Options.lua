@@ -155,7 +155,7 @@ Bound.InstallOptions(ns, {
 	launcher = "Paladin buffing and self-buff helper.",
 	-- the sidebar in groups, by page title (LibBound's own: Extras, Skin; Camp sits on Weapon & camp)
 	groups = {
-		{ "You", { "Self buffs", "Combat", "My buffs", "Reagents", "Weapon & camp", "Twist" } },
+		{ "You", { "Self buffs", "Combat", "My buffs", "Reagents", "Weapon & camp", "Twist", "DoTs" } },
 		{ "Group", { "Buff key", "Cleanse", "Raid", "Requests & overview", "Announce", "Tanks" } },
 		{ "General", { "Trackers", "Extras", "Skin" } },
 	},
