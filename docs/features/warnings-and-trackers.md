@@ -67,6 +67,10 @@ The label under an icon is shortened when it doesn't fit (**RECKON**, **CONSEC**
 
 Right-click a card to make it go away until the problem is fixed. It stays away through a fight, a ride or a trip through town; once the problem is fixed (the buff is back up, for example), the dismissal is over and the card comes back the next time it is needed. A right-click never casts. Left clicks on a card still cast where the card casts, and otherwise go through to whatever is behind it. `/lb unlock` shows dismissed cards too, so you can place them.
 
+### Minimize a frame
+
+Right-click a frame that isn't a card (Cooldowns, Trackers, Blessings, Overview, Requests, the twist bar and the others) to minimize it. It goes into the dock: one small bar, shared by every Bound addon, that says **Minimized** and how many. Click the dock for the list, click a name to bring that frame back. Drag the dock to move it; right-click it to open the list upward instead of downward (or back). A minimized frame stays minimized after a reload, until you bring it back. `/lb unlock` shows every frame and the dock, so you can place them. In Overview, Requests and the Divine Intervention list a left-click on a row still casts; a right-click minimizes the frame. A frame with buttons in it can't be hidden during a fight: a right-click then fades it almost away, and it goes into the dock when the fight is over.
+
 ## How to use it
 
 1. Most of this works right after you install. Type `/lb` to change anything.
