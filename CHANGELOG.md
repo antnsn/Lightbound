@@ -1,6 +1,6 @@
 # Lightbound changelog
 
-## Unreleased
+## 5.6.0
 
 - **Right-click minimizes a frame** that isn't a card (Cooldowns, Trackers, Blessings, Overview, Requests, the twist bar and the others) into a small dock shared by all Bound addons: click the dock for the list, click a name to bring the frame back, drag it to move it, right-click it to open upward or downward. In Overview, Requests and the Divine Intervention list a right-click on a row now minimizes instead of casting. From LibBound 77-80.
 - **The cleanse frame's background and border can be turned off** (option **Background and border**). The class outlines are thicker and the cells sit further apart. From LibBound 76.
