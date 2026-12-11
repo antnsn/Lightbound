@@ -111,6 +111,7 @@ Best effort: Forever doesn't let addons read the combat log or your buffs in com
 - **Hammer of Wrath alert.** Big icon and sound the moment the target drops under 20% and the spell is ready.
 - **Exorcism alert.** A painted skull in holy fire (or the game's icon) and a sound when your target is undead or a demon and Exorcism is ready. Works even when Forever hides the creature type.
 - Your **Judgement** on the target, plus a reminder when it's missing in combat
+- **DoT timers** (DoTs page, off by default): your Judgement on the target as bars or a timeline, drawn by the game so they keep running in dungeons.
 - **Trackers row:** Reckoning stacks (gold at 4), Consecration countdown, Holy Shock cooldown, and a Judgement of Wisdom reminder when your mana runs low
 - **Weapon stone or oil.** A card when your main hand has none on it; click to put on your best sharpening or weighted stone, Wizard Oil or Mana Oil.
 - **Well-Rested** and **Well Fed** warnings before they run out, so you keep the levelling bonuses on Forever
