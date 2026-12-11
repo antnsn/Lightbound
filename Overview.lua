@@ -197,7 +197,8 @@ function M:Init()
 		row.state = row:CreateFontString(nil, "OVERLAY")
 		ns.UI.SetFont(row.state, "narrow", 13); row.state:SetPoint("RIGHT", -6, 0)
 		ns.UI.Highlight(row)
-		row:SetScript("PreClick", function(self) Configure(self) end)
+		-- a right-click minimizes the frame (LibBound 77) and casts nothing: no bookkeeping for it
+		row:SetScript("PreClick", function(self, button) if button ~= "RightButton" then Configure(self) end end)
 		row:SetScript("OnEnter", function(self)
 			local c = self.data
 			if not c or ns.unlocked then return end
