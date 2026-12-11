@@ -297,8 +297,10 @@ function M:Init()
 		row.state = row:CreateFontString(nil, "OVERLAY")
 		ns.UI.SetFont(row.state, "narrow", 13); row.state:SetPoint("RIGHT", -6, 0)
 		ns.UI.Highlight(row)
-		row:SetScript("PreClick", function(self) Configure(self) end)
-		row:SetScript("PostClick", function(self)
+		-- a right-click minimizes the frame (LibBound 77) and casts nothing: no bookkeeping for it
+		row:SetScript("PreClick", function(self, button) if button ~= "RightButton" then Configure(self) end end)
+		row:SetScript("PostClick", function(self, button)
+			if button == "RightButton" then return end
 			local r = self.data
 			if r and not InCombatLockdown() then r.clicked = GetTime() end
 		end)

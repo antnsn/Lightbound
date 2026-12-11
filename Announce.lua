@@ -231,9 +231,10 @@ function M:Update()
 	Draw()
 end
 
-local function OnRowClick(self)
+local function OnRowClick(self, button)
 	local unit = self:GetAttribute("unit")
 	if ns.unlocked or not unit then return end
+	if button == "RightButton" then return end -- minimizes the frame (LibBound 77): no cast, no pin
 	if IsShiftKeyDown() and not IsControlKeyDown() and not IsAltKeyDown() then -- "shift-type*" is "none": no cast, pin instead
 		if InCombatLockdown() then return end
 		local name = Safe(UnitName, unit)
