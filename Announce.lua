@@ -270,6 +270,7 @@ function M:Init()
 	local clicks = GetCVarBool and GetCVarBool("ActionButtonUseKeyDown") and "AnyDown" or "AnyUp"
 	for i = 1, MAX_ROWS do
 		local row = CreateFrame("Button", "LightboundDIRow" .. i, frame, "SecureActionButtonTemplate")
+		LibStub("LibBound-1.0").RightClickDismiss(ns, row, frame) -- right-click hides the box (LibBound 77)
 		row:SetSize(ROW_W - ROW_X * 2, ROW_H)
 		row:SetPoint("TOPLEFT", ROW_X, -HEAD_H - (i - 1) * (ROW_H + 2))
 		row:RegisterForClicks(clicks)
