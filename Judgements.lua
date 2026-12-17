@@ -302,10 +302,11 @@ ns.optionPages[#ns.optionPages + 1] = function(UI)
 	p:Add(UI.Section(p, p.y, "Judgements") + 2)
 	p:Add(select(2, UI.DBToggle(p, 0, p.y, W, "jaEnabled", "Track the raid's Judgements on my target",
 		"In combat: an icon per assigned Judgement, bright when it's on the target, dim with the paladin's name when it's missing. PallyPower can't assign Judgements.")) + 2)
-	UI.DBToggle(p, IND, p.y, HALF - IND, "jaSound", "Sound when mine is missing", "At most every 10 seconds."):SetDepends(On)
+	local sound, sh = UI.DBToggle(p, IND, p.y, HALF - IND, "jaSound", "Sound when mine is missing", "At most every 10 seconds.")
+	sound:SetDepends(On)
 	local mine, h = UI.DBToggle(p, HALF, p.y, W - HALF, "jaOnlyMine", "Only show my own")
 	mine:SetDepends(On)
-	p:Add(h + 6)
+	p:Add(math.max(sh, h) + 6) -- the taller of the two: the sound switch has a description
 	p:Add(select(2, UI.Cycle(p, p.y, "My Judgement", ns.JUDGEMENTS,
 		function() return ns.GetJudgeAssign(ns.MyName()) end,
 		function(v) ns.SetJudgeAssign(ns.MyName(), v) end,
