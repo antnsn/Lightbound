@@ -1,5 +1,5 @@
 -- Your Judgement on your target, with the time left drawn by the game (LibBound DotWatch). Off by
--- default: the Judgement icon (Combat page) already shows it; this adds the bar or timeline look.
+-- default: the Judgement icon (Combat page) already shows it; this adds a bar.
 -- One slot for every Judgement: they all come from the same cast, so the addon can't tell which one
 -- you put on; the game draws the right icon on the bar. IDs are Classic values, placeholders until
 -- checked in game (bead).

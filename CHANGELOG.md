@@ -1,5 +1,14 @@
 # Lightbound changelog
 
+## Unreleased
+
+- **The Raid page no longer draws "At most every 10 seconds." over My Judgement.** The row below the sound switch now leaves room for its note.
+- **DoT timers** (**DoTs** page, off by default): your Judgement on the target as a bar with its seconds, drawn by the game so it keeps running in dungeon fights. The Judgement icon on the Combat page already shows it; turn this on for the bar. From LibBound 81.
+- **Every mob you DoT, in a frame of its own.** Like DoTimer: a block per mob with a timer per DoT, your target framed, and a mob's raid mark and "focus" next to its name. Where Forever hides which mob is which (dungeons), it follows mobs by their nameplates: turn on enemy nameplates (V). `/lb dots` says for each DoT cast whether it was listed and why. Move it with the other frames; turn it off on the **DoTs** page. Off by default, like the DoT timers. From LibBound 92-93.
+- **A right-click doesn't minimize the DoT frames** unless you turn on **Can be minimized** on the **DoTs** page (off by default). From LibBound 93.
+- **A tidier DoTs page.** The switch per debuff sits two to a row, only for debuffs you know. From LibBound 93.
+- **Options pages fit.** The Camp page's Enchanted Lute switch fits on one line. From LibBound 93.
+
 ## 5.6.0
 
 - **Right-click minimizes a frame** that isn't a card (Cooldowns, Trackers, Blessings, Overview, Requests, the twist bar and the others) into a small dock shared by all Bound addons: click the dock for the list, click a name to bring the frame back, drag it to move it, right-click it to open upward or downward. In Overview, Requests and the Divine Intervention list a right-click on a row now minimizes instead of casting. From LibBound 77-80.
