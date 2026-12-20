@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **Stats beside the character sheet** (new **Stats** page): a panel on the right of the character sheet with the stats your spec gears for (Holy, Protection and Retribution each have their own). It picks the spec from your talent points; on the page you can pick another, and tick any row on or off. Hit reads `5.0% / 8%`: what you have and the cap, green once you reach it (the caps are settings). The first switch on the page, or `/lb stats`, turns the whole panel off. From LibBound 94.
 - **The Raid page no longer draws "At most every 10 seconds." over My Judgement.** The row below the sound switch now leaves room for its note.
 - **DoT timers** (**DoTs** page, off by default): your Judgement on the target as a bar with its seconds, drawn by the game so it keeps running in dungeon fights. The Judgement icon on the Combat page already shows it; turn this on for the bar. From LibBound 81.
 - **Every mob you DoT, in a frame of its own.** Like DoTimer: a block per mob with a timer per DoT, your target framed, and a mob's raid mark and "focus" next to its name. Where Forever hides which mob is which (dungeons), it follows mobs by their nameplates: turn on enemy nameplates (V). `/lb dots` says for each DoT cast whether it was listed and why. Move it with the other frames; turn it off on the **DoTs** page. Off by default, like the DoT timers. From LibBound 92-93.

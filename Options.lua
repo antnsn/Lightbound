@@ -157,6 +157,6 @@ Bound.InstallOptions(ns, {
 	groups = {
 		{ "You", { "Self buffs", "Combat", "My buffs", "Reagents", "Weapon & camp", "Twist", "DoTs" } },
 		{ "Group", { "Buff key", "Cleanse", "Raid", "Requests & overview", "Announce", "Tanks" } },
-		{ "General", { "Trackers", "Extras", "Skin" } },
+		{ "General", { "Trackers", "Stats", "Extras", "Skin" } },
 	},
 })
