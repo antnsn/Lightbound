@@ -33,5 +33,6 @@ Cooldowns.lua
 Announce.lua
 Tanks.lua
 Dots.lua
+Stats.lua
 Options.lua
 RaidWindow.lua

@@ -42,6 +42,7 @@ Everything in Lightbound can be set in the options window (`/lb`). These chat co
 | `/lb grid` | Turns snapping to the grid on or off. `/lb snap` works too. |
 | `/lb grid 30` | Sets the grid size (4 to 100) and turns snapping on. |
 | `/lb minimap` | Shows or hides the minimap button. |
+| `/lb stats` | Shows or hides the [stats panel](features/stats.html) beside the character sheet. |
 | `/lb unlock`, `/lb lock` | Unlock the frames, or lock them again. |
 | `/lb explain` | Turns the explanations in tooltips on or off. |
 
