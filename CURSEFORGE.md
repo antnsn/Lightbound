@@ -10,6 +10,11 @@ Lightbound buffs your party and raid with a single key, sorts out who blesses wh
 
 **Full guide with screenshots:** https://antnsn.github.io/Lightbound/
 
+## What's new in 5.7.0
+- **Stats beside the character sheet** (Stats page): the stats your spec gears for, hit shown as `5.0% / 8%` against the cap. Tick the rows you want, or turn it off.
+- **DoT timers** (DoTs page, off by default): your Judgement on the target as a bar, and every mob you DoT in a frame of its own.
+- The Raid page no longer draws a note over My Judgement; the Camp page's Enchanted Lute switch fits on one line.
+
 ## What's new in 5.6.0
 - **Right-click minimizes a frame** into one small dock shared by all Bound addons; click a name there to bring it back.
 - **Cleanse grid rebuilt**: a click hits the player you click, class-coloured outlines, rows line up, ordered like Decursive, fits a 40-player raid, works in battlegrounds.
@@ -152,6 +157,16 @@ Log in once with PallyPower still enabled. Lightbound copies your assignments an
 
 ## Changelog
 <!-- changelog:start -->
+### 5.7.0
+
+- **Stats beside the character sheet** (new **Stats** page): a panel on the right of the character sheet with the stats your spec gears for (Holy, Protection and Retribution each have their own). It picks the spec from your talent points; on the page you can pick another, and tick any row on or off. Hit reads `5.0% / 8%`: what you have and the cap, green once you reach it (the caps are settings). The first switch on the page, or `/lb stats`, turns the whole panel off. From LibBound 94.
+- **The Raid page no longer draws "At most every 10 seconds." over My Judgement.** The row below the sound switch now leaves room for its note.
+- **DoT timers** (**DoTs** page, off by default): your Judgement on the target as a bar with its seconds, drawn by the game so it keeps running in dungeon fights. The Judgement icon on the Combat page already shows it; turn this on for the bar. From LibBound 81.
+- **Every mob you DoT, in a frame of its own.** Like DoTimer: a block per mob with a timer per DoT, your target framed, and a mob's raid mark and "focus" next to its name. Where Forever hides which mob is which (dungeons), it follows mobs by their nameplates: turn on enemy nameplates (V). `/lb dots` says for each DoT cast whether it was listed and why. Move it with the other frames; turn it off on the **DoTs** page. Off by default, like the DoT timers. From LibBound 92-93.
+- **A right-click doesn't minimize the DoT frames** unless you turn on **Can be minimized** on the **DoTs** page (off by default). From LibBound 93.
+- **A tidier DoTs page.** The switch per debuff sits two to a row, only for debuffs you know. From LibBound 93.
+- **Options pages fit.** The Camp page's Enchanted Lute switch fits on one line. From LibBound 93.
+
 ### 5.6.0
 
 - **Right-click minimizes a frame** that isn't a card (Cooldowns, Trackers, Blessings, Overview, Requests, the twist bar and the others) into a small dock shared by all Bound addons: click the dock for the list, click a name to bring the frame back, drag it to move it, right-click it to open upward or downward. In Overview, Requests and the Divine Intervention list a right-click on a row now minimizes instead of casting. From LibBound 77-80.
