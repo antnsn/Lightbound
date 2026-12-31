@@ -9,6 +9,8 @@ ns.AURAS = { "Devotion", "Retribution", "Concentration", "Shadow Resistance", "F
 local M = {}
 ns.modules[#ns.modules + 1] = M
 
+ns.AddReminder("aura", "Aura")
+
 local f -- the card (ns.MakeCard)
 local active          -- key of the aura that is up, false if none, nil if unknown
 
@@ -63,9 +65,8 @@ local function Read()
 end
 
 local function Applies()
-	local db = ns.db
 	if UnitIsDeadOrGhost("player") or UnitOnTaxi("player") then return false end
-	if db.auraOnlyGrouped and not IsInGroup() then return false end
+	if not ns.ShowWhen("aura") then return false end -- the Reminders page (LibBound 98); the buff key asks too
 	if IsResting() then return false end
 	return true
 end

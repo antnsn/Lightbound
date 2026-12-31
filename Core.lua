@@ -20,7 +20,7 @@ local DEFAULTS = {
 	wellFed = true, wellFedMinutes = 3, wellFedSound = true, wellFedIcon = true, wellFedKeep = false,
 	wfPoint = { "CENTER", "UIParent", "CENTER", 0, 290 },
 	cpPoint = { "CENTER", "UIParent", "CENTER", 0, 410 }, -- Camp Benefits: above Well-Rested (0, 230 is Righteous Fury)
-	blessEnabled = true, blessOnlyProblems = false, blessWarnMinutes = 1, blessHideResting = true, blessOnlyGrouped = false,
+	blessEnabled = true, blessOnlyProblems = false, blessWarnMinutes = 1, blessHideResting = true,
 	blessTrack = { Might = true, Wisdom = false, Kings = true, Salvation = false, Light = false, Sanctuary = false },
 	blPoint = { "CENTER", "UIParent", "CENTER", 0, -200 },
 	pbEnabled = true, pbShowNext = true, pbRefreshMinutes = 1, pbKey = nil,
@@ -34,7 +34,7 @@ local DEFAULTS = {
 	trPoint = { "CENTER", "UIParent", "CENTER", 0, 60 },
 	jaEnabled = true, jaSound = true, jaOnlyMine = false, jaPoint = { "CENTER", "UIParent", "CENTER", 0, 10 }, judgeAssign = {},
 	cdEnabled = true, cdOnlyRaid = false, cdShowSelf = true, cdPoint = { "CENTER", "UIParent", "CENTER", -380, -80 },
-	auraWarn = true, auraOnlyGrouped = false, auraStrict = false, auraChoice = "Devotion",
+	auraWarn = true, auraStrict = false, auraChoice = "Devotion",
 	auPoint = { "CENTER", "UIParent", "CENTER", 0, 170 },
 	-- pbSource and pbAssign (the old own class list) are only read once by MigrateClassList in Group.lua
 	pbAssign = { WARRIOR = "Might", PALADIN = "Wisdom", HUNTER = "Might", ROGUE = "Might", PRIEST = "Wisdom",
@@ -73,6 +73,11 @@ local function Migrate(db, defaults)
 				db[key] = CopyTable(defaults[key])
 			end
 		end
+	end
+	-- after 5.7: two "Only when in a group" switches became LibBound's Show when (the Reminders page)
+	for old, new in pairs({ auraOnlyGrouped = "auraWhen", blessOnlyGrouped = "blessWhen" }) do
+		if db[old] then db[new] = "group" end
+		db[old] = nil
 	end
 	if db.pbSource == "PallyPower" then db.pbSource = "Group" end -- v2.4 setting
 end

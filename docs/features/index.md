@@ -22,3 +22,4 @@ Lightbound does a lot of small paladin jobs for you. Each page below covers one 
 - [Skins](skins.html): Lightbound gold, classic Blizzard or flat, to match the rest of your UI.
 - [DoT timers](dots.html): your Judgement on the target with the time left, as bars.
 - [Stats](stats.html): the stats your spec gears for, in a panel beside the character sheet.
+- [Reminders](reminders.html): per buff, show its reminder always, only in a group, or not in a raid.
