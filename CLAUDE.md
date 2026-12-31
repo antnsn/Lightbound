@@ -2,6 +2,13 @@
 
 This file provides instructions and context for AI coding agents working on this project.
 
+## Code map
+
+`docs/CODEMAP.md` says what is where: files, functions with their line, events, slash commands, saved
+settings, options pages and the LibBound parts used. Read it before searching the code. After changing any `.lua`
+file, refresh it from this folder and commit it with the change: `python3 ../LibBound/tools/codemap.py`
+(`--check` says whether it is out of date).
+
 ## Skills
 
 Shared knowledge lives in Claude Code skills (plugin `wow-addons`, repo antnsn/addon-skills). Load the
