@@ -1,8 +1,9 @@
 # Lightbound changelog
 
-## Unreleased
+## 5.8.0
 
 - **Show when, per reminder** (new **Reminders** page): **Always** (default), **Only in a group** (party or raid) or **Hide in raid**. While it says no there is no card, no warning, and the buff key skips it. For Righteous Fury, Aura, My blessings (icons), Blessings (buff key), Weapon stone or oil, Well-Rested, Well Fed and Camp Benefits. From LibBound 98. It replaces **Also in raids** (Righteous Fury) and **Only when in a group** (aura, my blessings); your settings carry over. **Blessings (buff key)** is new: the key can leave blessings out alone or in a raid.
+- **Fix: the Cleanse frame as a list, in a fight.** Its rows tried to change their clicks in a fight, which Forever blocks. They now leave that alone until the fight is over. From LibBound 100.
 
 ## 5.7.0
 
