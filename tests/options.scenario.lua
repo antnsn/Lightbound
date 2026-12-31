@@ -11,10 +11,10 @@ local titles = {}
 for _, p in ipairs(wb.ns.optionsState.pages) do titles[#titles + 1] = p.title end
 local list = table.concat(titles, ", ")
 -- the sidebar in three groups (You, Group, General), in the order Options.lua lists them
-wb.expect("pages in sidebar order", list, "Self buffs, Combat, My buffs, Reagents, Weapon & camp, Twist, DoTs, "
+wb.expect("pages in sidebar order", list, "Self buffs, Combat, My buffs, Reminders, Reagents, Weapon & camp, Twist, DoTs, "
 	.. "Buff key, Cleanse, Raid, Requests & overview, Announce, Tanks, Trackers, Stats, Extras, Skin")
 wb.check(list:find("Extras, Skin$"), "the shared Extras and Skin last")
-wb.expect("17 pages: 15 after the merges (Self buffs, Raid, Requests & overview), plus DoTs and Stats", #titles, 17)
+wb.expect("18 pages: 15 after the merges (Self buffs, Raid, Requests & overview), plus DoTs, Stats and Reminders", #titles, 18)
 -- every page fits the window (494 px; pages don't scroll)
 for _, p in ipairs(wb.ns.optionsState.pages) do
 	if p.frame.y then

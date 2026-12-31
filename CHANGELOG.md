@@ -1,5 +1,9 @@
 # Lightbound changelog
 
+## Unreleased
+
+- **Show when, per reminder** (new **Reminders** page): **Always** (default), **Only in a group** (party or raid) or **Hide in raid**. While it says no there is no card, no warning, and the buff key skips it. For Righteous Fury, Aura, My blessings (icons), Blessings (buff key), Weapon stone or oil, Well-Rested, Well Fed and Camp Benefits. From LibBound 98. It replaces **Also in raids** (Righteous Fury) and **Only when in a group** (aura, my blessings); your settings carry over. **Blessings (buff key)** is new: the key can leave blessings out alone or in a raid.
+
 ## 5.7.0
 
 - **Stats beside the character sheet** (new **Stats** page): a panel on the right of the character sheet with the stats your spec gears for (Holy, Protection and Retribution each have their own). It picks the spec from your talent points; on the page you can pick another, and tick any row on or off. Hit reads `5.0% / 8%`: what you have and the cap, green once you reach it (the caps are settings). The first switch on the page, or `/lb stats`, turns the whole panel off. From LibBound 94.

@@ -16,6 +16,8 @@ local SIZE, GAP = 36, 6
 local M = {}
 ns.modules[#ns.modules + 1] = M
 
+ns.AddReminder("bless", "My blessings (icons)")
+
 local f, icons = nil, {}
 local known = {} -- key -> { expires, icon } from the last time auras were readable
 
@@ -113,7 +115,7 @@ local function ShouldShow()
 	if ns.unlocked then return true end
 	if not db.blessEnabled or UnitIsDeadOrGhost("player") or UnitOnTaxi("player") then return false end
 	if db.blessHideResting and IsResting() then return false end
-	if db.blessOnlyGrouped and not IsInGroup() then return false end
+	if not ns.ShowWhen("bless") then return false end -- the Reminders page (LibBound 98)
 	return true
 end
 

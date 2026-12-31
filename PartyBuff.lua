@@ -155,6 +155,8 @@ end
 ns.PB = { Units = Units, TimeLeft = TimeLeft, InRange = InRange, SpellKnown = SpellKnown, Assignment = Assignment,
 	recent = recent, Remember = Remember, CastLeft = CastLeft, DURATION = DURATION, GREATER_DURATION = GREATER_DURATION, SYMBOL = SYMBOL_OF_KINGS }
 
+ns.AddReminder("pb", "Blessings (buff key)") -- pbWhen (LibBound 98): Plan, below
+
 local unlearned -- a blessing from your row that Plan skipped because you don't know it yet
 
 -- Pick the next unit + blessing. Returns planned table or nil, plus a reason string.
@@ -172,6 +174,10 @@ local function Plan(why)
 	if aura then
 		if why then why[#why + 1] = aura .. " Aura first" end
 		return { unit = "player", name = UnitName("player"), spell = aura .. " Aura", key = aura .. " Aura" }
+	end
+	if not ns.ShowWhen("pb") then
+		if why then why[#why + 1] = "no blessings here: Blessings (buff key) on the Reminders page" end
+		return nil
 	end
 	local refresh = db.pbRefreshMinutes * 60
 	local now = GetTime()
@@ -328,6 +334,7 @@ function M:Init()
 		pending = planned
 		if not planned and ns.db.pbEnabled then
 			ns.Print(unlearned and (unlearned .. " is in your row but not learned yet: change it in /lb blessings.")
+				or not ns.ShowWhen("pb") and "no blessings here (Blessings (buff key) on the Reminders page)."
 				or "everyone in range is buffed.")
 		end
 	end)

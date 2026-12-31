@@ -28,18 +28,16 @@ local function BuildSelf()
 	local W = CONTENT_W
 	p:Add(Section(p, p.y, "Righteous Fury") + 2)
 	p:Add(select(2, DBToggle(p, 0, p.y, W, "enabled", "Warn when it's missing")) + 2)
-	-- three short ones in a row (uneven columns: the last label is the long one)
-	Needs("enabled", DBToggle(p, IND, p.y, 150, "sound", "Warning sound"))
-	Needs("enabled", DBToggle(p, IND + 150, p.y, 140, "raid", "Also in raids"))
-	p:Add(select(2, Needs("enabled", DBToggle(p, IND + 290, p.y, W - IND - 290, "world", "Also outside instances"))) + 8)
+	-- in raids or not: the Reminders page (RighteousFury.lua)
+	Needs("enabled", DBToggle(p, IND, p.y, HALF - IND, "sound", "Warning sound"))
+	p:Add(select(2, Needs("enabled", DBToggle(p, HALF + IND, p.y, W - HALF - IND, "world", "Also outside instances"))) + 8)
 
 	p:Add(Section(p, p.y, "Aura") + 2)
-	-- two switches side by side; the two under them change both (Auras.lua: Applies, AuraNeeded)
+	-- two switches side by side; the one under them changes both (Auras.lua: Applies, AuraNeeded)
 	DBToggle(p, 0, p.y, HALF, "auraWarn", "Warn when no aura is up")
 	p:Add(select(2, DBToggle(p, HALF, p.y, W - HALF, "pbAura", "Cast it with the buff key")) + 2)
 	local function AuraOn() return ns.db.auraWarn or ns.db.pbAura end
-	DBToggle(p, IND, p.y, HALF - IND, "auraOnlyGrouped", "Only when in a group"):SetDepends(AuraOn)
-	local strict, h = DBToggle(p, HALF + IND, p.y, W - HALF - IND, "auraStrict", "Also when another is up")
+	local strict, h = DBToggle(p, IND, p.y, W - IND, "auraStrict", "Also when another is up")
 	strict:SetDepends(AuraOn)
 	p:Add(h + 6)
 	p:Add(select(2, Cycle(p, p.y, "My aura", ns.AURAS,
@@ -64,7 +62,7 @@ local function BuildSelf()
 	p.selfBottom = p.y
 end
 
--- 366 of 494 px
+-- 336 of 494 px
 local function BuildBlessings()
 	local p = NewPage("My buffs", "Icons with time left for the blessings you want on yourself.")
 	local W = CONTENT_W
@@ -80,7 +78,6 @@ local function BuildBlessings()
 	p:Add(math.ceil(#ns.BLESSINGS / 3) * 30 + 8)
 	p:Add(Section(p, p.y, "When") + 6)
 	p:Add(select(2, Needs("blessEnabled", DBToggle(p, IND, p.y, W - IND, "blessOnlyProblems", "Only show missing or nearly expired blessings"))) + 4)
-	p:Add(select(2, Needs("blessEnabled", DBToggle(p, IND, p.y, W - IND, "blessOnlyGrouped", "Only when in a group"))) + 4)
 	p:Add(select(2, Needs("blessEnabled", DBToggle(p, IND, p.y, W - IND, "blessHideResting", "Hide in cities and inns"))) + 12)
 	Slider(p, p.y, "Nearly expired at", "blessWarnMinutes", 1, 10, 1, " min")
 end
@@ -155,7 +152,7 @@ Bound.InstallOptions(ns, {
 	launcher = "Paladin buffing and self-buff helper.",
 	-- the sidebar in groups, by page title (LibBound's own: Extras, Skin; Camp sits on Weapon & camp)
 	groups = {
-		{ "You", { "Self buffs", "Combat", "My buffs", "Reagents", "Weapon & camp", "Twist", "DoTs" } },
+		{ "You", { "Self buffs", "Combat", "My buffs", "Reminders", "Reagents", "Weapon & camp", "Twist", "DoTs" } },
 		{ "Group", { "Buff key", "Cleanse", "Raid", "Requests & overview", "Announce", "Tanks" } },
 		{ "General", { "Trackers", "Stats", "Extras", "Skin" } },
 	},

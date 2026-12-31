@@ -7,6 +7,12 @@ local SPELL_ID, SPELL_NAME, ICON = 25780, "Righteous Fury", 135962
 local M = {}
 ns.modules[#ns.modules + 1] = M
 
+-- the warning only ever comes in a group: its row on the Reminders page (LibBound 98) is the
+-- setting "raid" (/lb rfraid) under two choices
+ns.AddReminder("rf", SPELL_NAME, { choices = { "group", "noraid" },
+	get = function() return ns.db.raid and "group" or "noraid" end,
+	set = function(v) ns.db.raid = v == "group" end })
+
 local f, cast -- f: the card (ns.MakeCard)
 local shown, hasRF = false, nil
 

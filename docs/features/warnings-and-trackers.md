@@ -94,9 +94,8 @@ Three sections: Righteous Fury, Aura and Seal timer. A setting that only matters
 
 | Setting | Default | What it does |
 | --- | --- | --- |
-| Warn when it's missing | On | The warning itself, in a group. The three below need it. |
+| Warn when it's missing | On | The warning itself, in a group. The two below need it. In raids or not: [Reminders](reminders.html). |
 | Warning sound | On | |
-| Also in raids | On | |
 | Also outside instances | On | Also in the open world. Not while resting in a city or inn. |
 
 **Aura**
@@ -105,7 +104,6 @@ Three sections: Righteous Fury, Aura and Seal timer. A setting that only matters
 | --- | --- | --- |
 | Warn when no aura is up | On | |
 | Cast it with the buff key | On | The [buff key](buff-key.html) casts the aura before blessings. |
-| Only when in a group | Off | For the warning and the buff key. |
 | Also when another is up | Off | Also when another aura than the wanted one is up. For the warning and the buff key. |
 | My aura | Devotion | The aura you want. The line under it shows which one is used right now; in a raid with assignments, the aura the Blessings window gives you wins. |
 
@@ -117,6 +115,8 @@ Three sections: Righteous Fury, Aura and Seal timer. A setting that only matters
 | Empty bar in combat | On | The **NO SEAL** reminder. Needs the seal timer. |
 | Bar height | 220 px | 60 to 600 px. |
 | Bar width | 22 px | 10 to 60 px. |
+
+Whether Righteous Fury, the aura card and the blessing icons show alone, in a party or in a raid is on the page **Reminders**: see [Reminders](reminders.html).
 
 ### Combat page
 
@@ -137,7 +137,6 @@ Three sections: Righteous Fury, Aura and Seal timer. A setting that only matters
 | Show my blessings | On | Every setting below needs it. |
 | Track: Might, Wisdom, Kings, Salvation, Light, Sanctuary | Might and Kings on | Which blessings get an icon. |
 | Only show missing or nearly expired blessings | Off | |
-| Only when in a group | Off | |
 | Hide in cities and inns | On | |
 | Nearly expired at | 1 min | 1 to 10 minutes. |
 

@@ -121,6 +121,7 @@ Best effort: Forever doesn't let addons read the combat log or your buffs in com
 - **Weapon stone or oil.** A card when your main hand has none on it; click to put on your best sharpening or weighted stone, Wizard Oil or Mana Oil.
 - **Well-Rested** and **Well Fed** warnings before they run out, so you keep the levelling bonuses on Forever
 - **Riding or in town**: the aura, Righteous Fury and buff cards can wait while you're mounted or in a city or inn (Skin page, off by default).
+- **Show when** (Reminders page): per buff reminder, always, only in a group, or not in a raid.
 - **Camp Benefits**: a countdown before the campfire buff runs out, and which ticked camp features it lacks.
 - **Stats** (Stats page): the stats your spec gears for in a panel beside the character sheet, hit shown as `5.0% / 8%` against the cap. Tick the rows you want, or turn it off.
 

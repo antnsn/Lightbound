@@ -1,8 +1,8 @@
---@moods: missing full off upgrade page
+--@moods: missing full off grouped upgrade page
 -- Camp Benefits (LibBound Camp.lua): the campfire buff's tooltip lists a line per camp feature;
 -- chat names the ticked ones it lacks (paladin defaults: tent, chair, first aid, fish, mana, incense)
 local m = wb.mood
-wb.login({ saved = { LightboundDB = { skin = "lightbound", campMissing = m ~= "off" } } })
+wb.login({ saved = { LightboundDB = { skin = "lightbound", campMissing = m ~= "off", campWhen = m == "grouped" and "group" or nil } } })
 local G = wb.G
 local lines
 if m == "full" then
@@ -36,6 +36,11 @@ elseif m == "full" or m == "upgrade" then
 	wb.check(not wb.printed("Camp Benefits without"), "nothing to say when all ticked features are there (" .. m .. ")")
 elseif m == "off" then
 	wb.check(not wb.printed("Camp Benefits without"), "quiet with the chat line off")
+elseif m == "grouped" then
+	wb.check(not wb.printed("Camp Benefits without"), "Show when: Only in a group (LibBound 98), alone: quiet")
+	wb.join({ { name = "Uther", classFile = "PALADIN" } })
+	wb.fire("UNIT_AURA", "player"); wb.advance(2)
+	wb.check(wb.printed("Camp Benefits without"), "in a party: said")
 elseif m == "page" then
 	wb.slash("/lb")
 	local page
