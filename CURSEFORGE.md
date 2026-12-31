@@ -10,6 +10,11 @@ Lightbound buffs your party and raid with a single key, sorts out who blesses wh
 
 **Full guide with screenshots:** https://antnsn.github.io/Lightbound/
 
+## What's new in 5.8.0
+- **Show when, per reminder** (new Reminders page): always, only in a group, or not in a raid. It replaces "Also in raids" and "Only when in a group"; your settings carry over.
+- The buff key can leave blessings out while you're alone or in a raid.
+- Fix: the Cleanse frame as a list no longer tries to change its clicks in a fight, which Forever blocks.
+
 ## What's new in 5.7.0
 - **Stats beside the character sheet** (Stats page): the stats your spec gears for, hit shown as `5.0% / 8%` against the cap. Tick the rows you want, or turn it off.
 - **DoT timers** (DoTs page, off by default): your Judgement on the target as a bar, and every mob you DoT in a frame of its own.
@@ -158,6 +163,11 @@ Log in once with PallyPower still enabled. Lightbound copies your assignments an
 
 ## Changelog
 <!-- changelog:start -->
+### 5.8.0
+
+- **Show when, per reminder** (new **Reminders** page): **Always** (default), **Only in a group** (party or raid) or **Hide in raid**. While it says no there is no card, no warning, and the buff key skips it. For Righteous Fury, Aura, My blessings (icons), Blessings (buff key), Weapon stone or oil, Well-Rested, Well Fed and Camp Benefits. From LibBound 98. It replaces **Also in raids** (Righteous Fury) and **Only when in a group** (aura, my blessings); your settings carry over. **Blessings (buff key)** is new: the key can leave blessings out alone or in a raid.
+- **Fix: the Cleanse frame as a list, in a fight.** Its rows tried to change their clicks in a fight, which Forever blocks. They now leave that alone until the fight is over. From LibBound 100.
+
 ### 5.7.0
 
 - **Stats beside the character sheet** (new **Stats** page): a panel on the right of the character sheet with the stats your spec gears for (Holy, Protection and Retribution each have their own). It picks the spec from your talent points; on the page you can pick another, and tick any row on or off. Hit reads `5.0% / 8%`: what you have and the cap, green once you reach it (the caps are settings). The first switch on the page, or `/lb stats`, turns the whole panel off. From LibBound 94.
